@@ -2,4 +2,10 @@
     <string name="compass_guide">Norte magnético · mantenha a tela para cima, longe de ímãs e estruturas metálicas.</string>
     <string name="compass_waiting">Aguardando orientação…</string>
     <string name="compass_unavailable">Bússola indisponível neste aparelho</string>
+    <string name="sound_permission_needed">Autorize o microfone para medir.</string>
+    <string name="sound_guide">Nível RMS relativo ao limite digital do microfone (dBFS). A leitura depende do ganho do aparelho. O áudio é descartado após cada medição.</string>
+    <string name="sound_paused">Monitor pausado</string>
+    <string name="sound_waiting">Aguardando áudio…</string>
+    <string name="sound_unavailable">Microfone indisponível</string>
+    <string name="sound_interrupted">Leitura do microfone interrompida</string>
 </resources>

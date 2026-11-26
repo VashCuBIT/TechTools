@@ -11,6 +11,7 @@ import com.techtools.app.databinding.ActivityMainBinding;
 import com.techtools.app.ui.dashboard.DashboardFragment;
 import com.techtools.app.ui.dashboard.PlannedFragment;
 import com.techtools.app.ui.tools.CompassFragment;
+import com.techtools.app.ui.tools.SoundFragment;
 import com.techtools.app.ui.inclinometer.LevelFragment;
 import com.techtools.app.data.model.ToolModule;
 
@@ -41,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
         Fragment fragment = switch (module) {
             case LEVEL -> new LevelFragment();
             case COMPASS -> new CompassFragment();
+            case SOUND -> new SoundFragment();
             default -> PlannedFragment.create(module);
         };
         getSupportFragmentManager().beginTransaction().setReorderingAllowed(true)

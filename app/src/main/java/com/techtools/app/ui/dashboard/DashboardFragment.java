@@ -21,7 +21,7 @@ public class DashboardFragment extends Fragment {
             if (module == ToolModule.LEVEL) continue;
             ItemModuleBinding item = ItemModuleBinding.inflate(getLayoutInflater(), binding.moduleList, false);
             item.getRoot().setText(module.title);
-            if (module != ToolModule.COMPASS) {
+            if (module != ToolModule.COMPASS && module != ToolModule.SOUND) {
                 item.getRoot().setContentDescription(getString(module.title) + ". " + getString(R.string.planned));
             }
             item.getRoot().setOnClickListener(v -> open(module));

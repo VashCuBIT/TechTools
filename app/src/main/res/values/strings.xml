@@ -3,7 +3,7 @@
     <string name="tagline">SMART UTILITY KIT</string>
     <string name="dashboard_title">Bancada de ferramentas</string>
     <string name="dashboard_intro">Meça. Analise. Diagnostique.</string>
-    <string name="dashboard_summary">2 disponíveis · 6 planejadas</string>
+    <string name="dashboard_summary">3 disponíveis · 5 planejadas</string>
     <string name="level_title">Nível digital</string>
     <string name="level_description">Inclinação em dois eixos, bolha digital e calibração de referência.</string>
     <string name="open_level">Abrir instrumento</string>
