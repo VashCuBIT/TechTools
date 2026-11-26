@@ -1,0 +1,82 @@
+package com.techtools.app.ui.tools;
+
+import com.techtools.app.R;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Bundle;
+import android.os.Looper;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import java.util.Locale;
+
+public final class GpsFragment extends InstrumentFragment implements LocationListener {
+    private LocationManager manager;
+    private boolean listening;
+    private static final String FINE = Manifest.permission.ACCESS_FINE_LOCATION;
+    private static final String COARSE = Manifest.permission.ACCESS_COARSE_LOCATION;
+    private final ActivityResultLauncher<String[]> permission = registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(), ignored -> {
+                if (isResumed()) refresh();
+            });
+
+    @Override protected void configure() {
+        manager = requireContext().getSystemService(LocationManager.class);
+    }
+
+    private boolean allowed(String permission) {
+        return requireContext().checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override public void onResume() { super.onResume(); refresh(); }
+
+    @SuppressLint("MissingPermission")
+    private void refresh() {
+        stopListening();
+        if (!allowed(COARSE) && !allowed(FINE)) {
+            ui.reading.setText(R.string.gps_permission_needed);
+            ui.detail.setText(R.string.gps_permission_guide);
+            action("Autorizar localização", () -> permission.launch(new String[]{FINE, COARSE}));
+            return;
+        }
+        action("Atualizar localização", this::refresh);
+        String provider = null;
+        if (allowed(FINE) && manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) provider = LocationManager.GPS_PROVIDER;
+        else if (manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) provider = LocationManager.NETWORK_PROVIDER;
+        if (provider == null) {
+            ui.reading.setText(R.string.gps_no_provider);
+            ui.detail.setText(R.string.gps_enable_provider);
+            return;
+        }
+        ui.reading.setText(R.string.gps_waiting);
+        ui.detail.setText(provider.equals(LocationManager.GPS_PROVIDER) ? "Fonte: GPS · procure um local com céu aberto." : "Fonte: rede · posição estimada.");
+        try {
+            manager.requestLocationUpdates(provider, 1000, 0, this, Looper.getMainLooper());
+            listening = true;
+        } catch (SecurityException | IllegalArgumentException e) {
+            ui.reading.setText(R.string.gps_unavailable);
+        }
+    }
+
+    @Override public void onLocationChanged(Location fix) {
+        if (ui == null) return;
+        ui.reading.setText(String.format(Locale.getDefault(), "%.5f°, %.5f°", fix.getLatitude(), fix.getLongitude()));
+        String source = LocationManager.GPS_PROVIDER.equals(fix.getProvider()) ? "GPS" : "Rede";
+        ui.detail.setText(String.format(Locale.getDefault(), "Latitude, longitude\nFonte: %s\nPrecisão estimada: %s",
+                source, fix.hasAccuracy() ? Math.round(fix.getAccuracy()) + " m" : "indisponível"));
+    }
+
+    @Override public void onProviderDisabled(String provider) { if (isResumed()) refresh(); }
+    @Override public void onProviderEnabled(String provider) { if (isResumed()) refresh(); }
+    @Override public void onStatusChanged(String provider, int status, Bundle extras) { }
+    private void stopListening() {
+        if (listening) manager.removeUpdates(this);
+        listening = false;
+    }
+
+    @Override public void onPause() { stopListening(); super.onPause(); }
+}

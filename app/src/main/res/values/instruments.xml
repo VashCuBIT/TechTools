@@ -2,6 +2,12 @@
     <string name="compass_guide">Norte magnético · mantenha a tela para cima, longe de ímãs e estruturas metálicas.</string>
     <string name="compass_waiting">Aguardando orientação…</string>
     <string name="compass_unavailable">Bússola indisponível neste aparelho</string>
+    <string name="gps_permission_needed">Localização desativada para o app</string>
+    <string name="gps_permission_guide">Autorize a localização durante o uso. O GPS precisa de acesso preciso. Com acesso aproximado, a leitura usa a rede quando disponível.</string>
+    <string name="gps_no_provider">Sem provedor disponível</string>
+    <string name="gps_enable_provider">Ative a localização do aparelho e confira a permissão de localização precisa.</string>
+    <string name="gps_waiting">Aguardando posição…</string>
+    <string name="gps_unavailable">Não foi possível acessar a localização.</string>
     <string name="network_offline">Sem conexão ativa</string>
     <string name="network_reconnect">Conecte-se a uma rede e atualize o diagnóstico.</string>
     <string name="sound_permission_needed">Autorize o microfone para medir.</string>
