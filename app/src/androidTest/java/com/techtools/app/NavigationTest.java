@@ -7,6 +7,7 @@ import org.junit.runner.RunWith;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
@@ -24,12 +25,24 @@ public class NavigationTest {
             onView(withId(R.id.open_level)).check(matches(isDisplayed()));
         }
     }
+    @Test public void calculatesVoltageAndKeepsInputsAfterRecreation() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            onView(withText(R.string.calculator)).perform(scrollTo(), click());
+            onView(withId(R.id.first)).perform(replaceText("2"));
+            onView(withId(R.id.second)).perform(replaceText("6"));
+            onView(withId(R.id.result)).check(matches(withText("12 V")));
+            scenario.recreate();
+            onView(withId(R.id.result)).check(matches(withText("12 V")));
+        }
+    }
+
     @Test public void opensEachInstrumentAndReturnsToCatalog() {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
-            int[] modules = {R.string.compass, R.string.sound, R.string.network, R.string.gps, R.string.camera, R.string.flashlight};
+            int[] modules = {R.string.compass, R.string.sound, R.string.network, R.string.gps,
+                    R.string.camera, R.string.flashlight, R.string.calculator};
             for (int title : modules) {
                 onView(withText(title)).perform(scrollTo(), click());
-                int reading = R.id.reading;
+                int reading = title == R.string.calculator ? R.id.result : R.id.reading;
                 onView(withId(reading)).check(matches(isDisplayed()));
                 scenario.recreate();
                 onView(withId(reading)).check(matches(isDisplayed()));

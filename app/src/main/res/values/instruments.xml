@@ -1,4 +1,6 @@
 <resources>
+    <string name="calculator_enter_values">Informe os dois valores.</string>
+    <string name="calculator_invalid_values">Confira os números e evite divisão por zero.</string>
     <string name="compass_guide">Norte magnético · mantenha a tela para cima, longe de ímãs e estruturas metálicas.</string>
     <string name="compass_waiting">Aguardando orientação…</string>
     <string name="compass_unavailable">Bússola indisponível neste aparelho</string>

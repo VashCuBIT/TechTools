@@ -9,13 +9,13 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import com.techtools.app.databinding.ActivityMainBinding;
 import com.techtools.app.ui.dashboard.DashboardFragment;
-import com.techtools.app.ui.dashboard.PlannedFragment;
 import com.techtools.app.ui.tools.CompassFragment;
 import com.techtools.app.ui.tools.SoundFragment;
 import com.techtools.app.ui.tools.NetworkFragment;
 import com.techtools.app.ui.tools.GpsFragment;
 import com.techtools.app.ui.tools.PhotoFragment;
 import com.techtools.app.ui.tools.FlashlightFragment;
+import com.techtools.app.ui.tools.CalculatorFragment;
 import com.techtools.app.ui.inclinometer.LevelFragment;
 import com.techtools.app.data.model.ToolModule;
 
@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
             case GPS -> new GpsFragment();
             case CAMERA -> new PhotoFragment();
             case FLASHLIGHT -> new FlashlightFragment();
-            default -> PlannedFragment.create(module);
+            case CALCULATOR -> new CalculatorFragment();
         };
         getSupportFragmentManager().beginTransaction().setReorderingAllowed(true)
                 .replace(R.id.fragment_container, fragment, module.name())
