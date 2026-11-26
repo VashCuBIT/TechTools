@@ -14,6 +14,7 @@ import com.techtools.app.ui.tools.CompassFragment;
 import com.techtools.app.ui.tools.SoundFragment;
 import com.techtools.app.ui.tools.NetworkFragment;
 import com.techtools.app.ui.tools.GpsFragment;
+import com.techtools.app.ui.tools.PhotoFragment;
 import com.techtools.app.ui.inclinometer.LevelFragment;
 import com.techtools.app.data.model.ToolModule;
 
@@ -47,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
             case SOUND -> new SoundFragment();
             case NETWORK -> new NetworkFragment();
             case GPS -> new GpsFragment();
+            case CAMERA -> new PhotoFragment();
             default -> PlannedFragment.create(module);
         };
         getSupportFragmentManager().beginTransaction().setReorderingAllowed(true)

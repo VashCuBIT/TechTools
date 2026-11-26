@@ -26,7 +26,7 @@ public class NavigationTest {
     }
     @Test public void opensEachInstrumentAndReturnsToCatalog() {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
-            int[] modules = {R.string.compass, R.string.sound, R.string.network, R.string.gps};
+            int[] modules = {R.string.compass, R.string.sound, R.string.network, R.string.gps, R.string.camera};
             for (int title : modules) {
                 onView(withText(title)).perform(scrollTo(), click());
                 int reading = R.id.reading;

@@ -10,6 +10,12 @@
     <string name="gps_unavailable">Não foi possível acessar a localização.</string>
     <string name="network_offline">Sem conexão ativa</string>
     <string name="network_reconnect">Conecte-se a uma rede e atualize o diagnóstico.</string>
+    <string name="photo_open_album">Abrir registros</string>
+    <string name="photo_private_storage">As fotografias ficam no armazenamento privado deste aplicativo.</string>
+    <string name="photo_capture_failed">Não foi possível abrir a câmera ou criar o arquivo.</string>
+    <string name="photo_invalid_photo">A câmera não retornou uma fotografia válida.</string>
+    <string name="photo_empty_album">Tire a primeira fotografia para abrir o registro.</string>
+    <string name="photo_open_failed">Não foi possível ler a fotografia.</string>
     <string name="sound_permission_needed">Autorize o microfone para medir.</string>
     <string name="sound_guide">Nível RMS relativo ao limite digital do microfone (dBFS). A leitura depende do ganho do aparelho. O áudio é descartado após cada medição.</string>
     <string name="sound_paused">Monitor pausado</string>
