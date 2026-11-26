@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/planned" android:textAppearance="@style/Text.TechTools.Caption" android:textColor="@color/cyan" />
+    <TextView android:id="@+id/module_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/planned_detail" android:textAppearance="@style/Text.TechTools.Body" />
+</LinearLayout>

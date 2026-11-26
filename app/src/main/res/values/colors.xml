@@ -1,0 +1,9 @@
+<resources>
+    <color name="background">#0B1220</color>
+    <color name="surface">#132334</color>
+    <color name="cyan">#38BDF8</color>
+    <color name="text_primary">#F0F6FF</color>
+    <color name="text_secondary">#A8BDCE</color>
+    <color name="outline">#395266</color>
+    <color name="success">#39DFAE</color>
+</resources>
