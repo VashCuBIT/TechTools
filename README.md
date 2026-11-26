@@ -9,6 +9,7 @@ Aplicativo Android nativo para o projeto individual de **Programação 3**, com 
 - Além do nível digital, o catálogo oferece:
   - Bússola magnética.
   - Monitor de ruído relativo em dBFS.
+  - Diagnóstico da conexão ativa.
 - Inclinação em dois eixos, instrumento desenhado em Canvas, indicação de estabilidade e tolerância de 1° por eixo.
 - Seleção de sensores em tempo de execução, filtro, calibração persistente, restauração de zero, tratamento de sensor ausente ou sem eventos.
 - Sensores desligados ao sair do instrumento ou colocar o app em segundo plano.
@@ -84,7 +85,7 @@ As novas ferramentas ficam em `ui/tools/`. O catálogo usa `ToolModule` e a nave
 | 04/12 | Testes de regressão, screenshots, README e preparação da entrega |
 | 05/12 | Revisão final e entrega pelo GitHub após autorização |
 
-3 ferramentas estão integradas ao dashboard.
+4 ferramentas estão integradas ao dashboard.
 
 A branch principal é `main`. Use `git log --oneline` e `git status` para conferir o histórico e as alterações. Não versione `local.properties`, chaves de assinatura ou pastas de build.
 
