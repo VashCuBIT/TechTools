@@ -6,17 +6,18 @@ Aplicativo Android nativo para o projeto individual de **Programação 3**, com 
 
 - Java, XML, Material Design 3 e View Binding; package `com.techtools.app`.
 - Tema Dark Industrial: fundo `#0B1220`, superfície `#132334`, azul-ciano `#38BDF8`, texto `#F0F6FF`, verde de nivelamento `#39DFAE`.
-- Dashboard com oito ferramentas; nível funcional e sete destinos claramente identificados como planejados.
+- Além do nível digital, o catálogo oferece:
+  - Bússola magnética.
 - Inclinação em dois eixos, instrumento desenhado em Canvas, indicação de estabilidade e tolerância de 1° por eixo.
 - Seleção de sensores em tempo de execução, filtro, calibração persistente, restauração de zero, tratamento de sensor ausente ou sem eventos.
-- Sensores desligados ao sair do instrumento ou colocar o app em segundo plano. Nenhuma permissão sensível é necessária nesta etapa.
+- Sensores desligados ao sair do instrumento ou colocar o app em segundo plano.
 
 ## Abrir no Android Studio
 
 1. Use **Open** e selecione a pasta `techtools-android` que contém `settings.gradle.kts`.
 2. Em **Settings > Build, Execution, Deployment > Build Tools > Gradle**, selecione um **Gradle JDK 17**. O código é Java; os arquivos `.kts` configuram apenas o build.
 3. Em **SDK Manager**, instale **Android SDK Platform 35**, **Build-Tools 35.0.0**, **Platform-Tools** e, para emulação, **Android Emulator** e uma imagem de sistema API 26 ou superior.
-4. O arquivo `local.properties` desta máquina aponta para um SDK de validação dentro de `work/sdk`. Em outra máquina, substitua `sdk.dir` pelo SDK mostrado no Android Studio ou remova somente esse arquivo para o Studio recriá-lo. Ele não é versionado.
+4. Em cada máquina, configure `sdk.dir` pelo SDK mostrado no Android Studio ou remova somente esse arquivo para o Studio recriá-lo. Ele não é versionado.
 5. Faça **Sync Project with Gradle Files**. A primeira sincronização precisa de internet para baixar dependências do Google e Maven Central.
 6. Selecione a configuração **app**, escolha o dispositivo e pressione **Run ▶**.
 
@@ -68,7 +69,7 @@ app/src/main/java/com/techtools/app/
 
 MVVM simplificada: a View observa `LiveData` do `LevelViewModel`; o repositório gerencia sensores e emite estados imutáveis. `CalibrationStore` encapsula `SharedPreferences`. A geometria independe de Android e tem testes JVM. Os módulos são pacotes lógicos dentro de `:app`, sem dividir prematuramente o build em vários módulos Gradle.
 
-Para acrescentar uma ferramenta, implemente seu Fragment/ViewModel/repositório, adicione recursos XML e altere o destino correspondente em `MainActivity.openModule()`. Atualize também o resumo de disponibilidade do dashboard. Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+As novas ferramentas ficam em `ui/tools/`. O catálogo usa `ToolModule` e a navegação é resolvida em `MainActivity.openModule()`.
 
 ## Entrega e próximos passos
 
@@ -82,9 +83,9 @@ Para acrescentar uma ferramenta, implemente seu Fragment/ViewModel/repositório,
 | 04/12 | Testes de regressão, screenshots, README e preparação da entrega |
 | 05/12 | Revisão final e entrega pelo GitHub após autorização |
 
-As sete ferramentas futuras ainda não foram implementadas. O cronograma é uma proposta e deve ser ajustado após a validação do primeiro módulo.
+2 ferramentas estão integradas ao dashboard.
 
-Git já foi iniciado com branch `main` e commits locais. Use `git log --oneline` e `git status` para inspecionar. Não há remote configurado. Antes da publicação, crie um repositório vazio no GitHub, revise os arquivos e somente então execute `git remote add origin <URL_DO_REPOSITORIO>` e `git push -u origin main`. Não versione `local.properties`, chaves de assinatura ou pastas de build.
+A branch principal é `main`. Use `git log --oneline` e `git status` para conferir o histórico e as alterações. Não versione `local.properties`, chaves de assinatura ou pastas de build.
 
 ## Referências técnicas
 

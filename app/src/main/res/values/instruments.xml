@@ -1,0 +1,5 @@
+<resources>
+    <string name="compass_guide">Norte magnético · mantenha a tela para cima, longe de ímãs e estruturas metálicas.</string>
+    <string name="compass_waiting">Aguardando orientação…</string>
+    <string name="compass_unavailable">Bússola indisponível neste aparelho</string>
+</resources>

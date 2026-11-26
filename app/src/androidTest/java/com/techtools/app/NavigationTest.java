@@ -24,12 +24,17 @@ public class NavigationTest {
             onView(withId(R.id.open_level)).check(matches(isDisplayed()));
         }
     }
-    @Test public void plannedModuleExplainsItsStatus() {
-        try (ActivityScenario<MainActivity> ignored = ActivityScenario.launch(MainActivity.class)) {
-            onView(withText(R.string.compass)).perform(scrollTo(), click());
-            onView(withText(R.string.planned_detail)).check(matches(isDisplayed()));
-            pressBack();
-            onView(withId(R.id.open_level)).check(matches(isDisplayed()));
+    @Test public void opensEachInstrumentAndReturnsToCatalog() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            int[] modules = {R.string.compass};
+            for (int title : modules) {
+                onView(withText(title)).perform(scrollTo(), click());
+                int reading = R.id.reading;
+                onView(withId(reading)).check(matches(isDisplayed()));
+                scenario.recreate();
+                onView(withId(reading)).check(matches(isDisplayed()));
+                pressBack();
+            }
         }
     }
 }
