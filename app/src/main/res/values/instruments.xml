@@ -2,6 +2,11 @@
     <string name="compass_guide">Norte magnético · mantenha a tela para cima, longe de ímãs e estruturas metálicas.</string>
     <string name="compass_waiting">Aguardando orientação…</string>
     <string name="compass_unavailable">Bússola indisponível neste aparelho</string>
+    <string name="flashlight_guide">O flash ligado por esta ferramenta se apaga ao sair da tela.</string>
+    <string name="flashlight_unavailable">Flash indisponível</string>
+    <string name="flashlight_access_failed">Não foi possível acessar o flash.</string>
+    <string name="flashlight_busy">Flash em uso ou indisponível</string>
+    <string name="flashlight_unavailable_now">Flash indisponível no momento</string>
     <string name="gps_permission_needed">Localização desativada para o app</string>
     <string name="gps_permission_guide">Autorize a localização durante o uso. O GPS precisa de acesso preciso. Com acesso aproximado, a leitura usa a rede quando disponível.</string>
     <string name="gps_no_provider">Sem provedor disponível</string>
