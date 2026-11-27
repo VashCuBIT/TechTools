@@ -1,7 +1,7 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/waiting" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textColor="@color/cyan" />
-        <com.techtools.app.components.BubbleLevelView android:id="@+id/bubble" android:layout_width="match_parent" android:layout_height="260dp" android:contentDescription="@string/bubble_description" />
+        <com.techtools.app.components.BubbleLevelView android:id="@+id/bubble" android:background="@drawable/bg_readout" android:layout_marginBottom="18dp" android:layout_width="match_parent" android:layout_height="260dp" android:contentDescription="@string/bubble_description" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/axis_x" android:textAppearance="@style/Text.TechTools.Caption" />
         <TextView android:id="@+id/angle_x" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_value" android:textAppearance="@style/TextAppearance.Material3.DisplaySmall" android:fontFamily="monospace" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/axis_y" android:textAppearance="@style/Text.TechTools.Caption" />

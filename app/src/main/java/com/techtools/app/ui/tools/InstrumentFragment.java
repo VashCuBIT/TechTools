@@ -1,6 +1,8 @@
 package com.techtools.app.ui.tools;
 
 import android.os.Bundle;
+import android.content.res.ColorStateList;
+import com.techtools.app.data.model.ToolModule;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,6 +17,11 @@ public abstract class InstrumentFragment extends Fragment {
 
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         ui = FragmentInstrumentBinding.bind(view);
+        ToolModule tool = ToolModule.valueOf(java.util.Objects.requireNonNull(getTag()));
+        int accent = requireContext().getColor(tool.group.accent);
+        ui.instrumentIcon.setImageResource(tool.icon);
+        ui.instrumentIcon.setImageTintList(ColorStateList.valueOf(accent));
+        ui.reading.setTextColor(accent);
         configure();
     }
 

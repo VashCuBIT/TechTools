@@ -20,4 +20,14 @@
     <style name="Text.TechTools.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/text_secondary</item>
     </style>
+    <style name="Widget.TechTools.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/filter_ink</item>
+        <item name="chipBackgroundColor">@color/filter_fill</item>
+        <item name="chipStrokeColor">@color/filter_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
 </resources>

@@ -1,0 +1,21 @@
+<resources>
+    <item name="open_level" type="id"/>
+    <string name="catalog_title">Ferramentas</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_measure">Medição</string>
+    <string name="filter_diagnose">Diagnóstico</string>
+    <string name="filter_utilities">Utilitários</string>
+    <string name="level_summary">Inclinação em dois eixos</string>
+    <string name="compass_summary">Direção magnética</string>
+    <string name="sound_summary">Intensidade do sinal</string>
+    <string name="network_summary">Conexão, IP e DNS</string>
+    <string name="gps_summary">Coordenadas e precisão</string>
+    <string name="photo_summary">Captura e álbum</string>
+    <string name="flash_summary">Controle do flash</string>
+    <string name="calc_summary">Lei de Ohm e potência</string>
+    <color name="field_teal">#67DFCC</color>
+    <color name="field_amber">#F4BD76</color>
+    <color name="tile">#132232</color>
+    <color name="tile_outline">#2C4051</color>
+    <dimen name="tile_gap">10dp</dimen>
+</resources>

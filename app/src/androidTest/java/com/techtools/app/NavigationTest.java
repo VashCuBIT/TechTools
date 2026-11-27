@@ -10,6 +10,7 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 @RunWith(AndroidJUnit4.class)
@@ -33,6 +34,22 @@ public class NavigationTest {
             onView(withId(R.id.result)).check(matches(withText("12 V")));
             scenario.recreate();
             onView(withId(R.id.result)).check(matches(withText("12 V")));
+        }
+    }
+
+    @Test public void filterSurvivesRecreationAndReturnFromTool() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            onView(withId(R.id.diagnose)).perform(click());
+            onView(withText(R.string.compass)).check(doesNotExist());
+            onView(withText(R.string.network)).check(matches(isDisplayed()));
+            scenario.recreate();
+            onView(withId(R.id.diagnose)).check(matches(isChecked()));
+            onView(withText(R.string.gps)).perform(click());
+            pressBack();
+            onView(withId(R.id.diagnose)).check(matches(isChecked()));
+            onView(withText(R.string.calculator)).check(doesNotExist());
+            onView(withId(R.id.all_tools)).perform(click());
+            onView(withId(R.id.open_level)).check(matches(isDisplayed()));
         }
     }
 

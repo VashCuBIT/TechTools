@@ -1,9 +1,12 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-    <LinearLayout android:id="@+id/panel" android:orientation="vertical" android:padding="24dp"
+    <LinearLayout android:id="@+id/panel" android:orientation="vertical" android:padding="20dp"
         android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:id="@+id/reading" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <LinearLayout android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_readout" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/instrument_icon" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginBottom="16dp" android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/reading" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="@color/cyan" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"/>
+        </LinearLayout>
         <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:textAppearance="@style/Text.TechTools.Body"/>
         <com.google.android.material.button.MaterialButton android:id="@+id/action"

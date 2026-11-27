@@ -61,6 +61,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateToolbar() {
         boolean home = getSupportFragmentManager().getBackStackEntryCount() == 0;
         binding.toolbar.setTitle(home ? R.string.app_name : currentTitle());
+        binding.toolbar.setLogo(home ? AppCompatResources.getDrawable(this, R.drawable.ic_tool_brand) : null);
         binding.toolbar.setNavigationIcon(home ? null : AppCompatResources.getDrawable(this, R.drawable.ic_back));
         binding.toolbar.setNavigationContentDescription(R.string.back);
     }
