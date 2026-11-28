@@ -1,0 +1,15 @@
+<resources>
+    <string name="metric_latency">Latência HTTPS</string>
+    <string name="metric_jitter">Jitter (variação)</string>
+    <string name="metric_download">Download</string>
+    <string name="metric_upload">Upload</string>
+    <string name="probe_latency">Medindo latência HTTPS…</string>
+    <string name="probe_download">Medindo download…</string>
+    <string name="probe_upload">Medindo upload…</string>
+    <string name="probe_start">Medir conexão</string>
+    <string name="probe_cancel">Cancelar medição</string>
+    <string name="probe_note">Teste curto com a Cloudflare · cerca de 2,5 MB por medição. As velocidades incluem o tempo das requisições.</string>
+    <string name="probe_failed">Não foi possível concluir a medição. Confira a conexão e tente novamente.</string>
+    <string name="probe_cancelled">Medição cancelada.</string>
+    <string name="probe_timeout">A medição excedeu 30 segundos. Tente novamente.</string>
+</resources>
