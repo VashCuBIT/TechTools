@@ -1,6 +1,5 @@
 package com.techtools.app.ui.dashboard;
 
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
@@ -61,10 +60,8 @@ public class DashboardFragment extends Fragment {
             }
             ItemModuleBinding tile = ItemModuleBinding.inflate(getLayoutInflater(), row, false);
             int accent = requireContext().getColor(tool.group.accent);
-            tile.icon.setImageResource(tool.icon);
-            tile.icon.setImageTintList(ColorStateList.valueOf(accent));
-            int tint = ColorUtils.blendARGB(requireContext().getColor(R.color.tile), accent, 0.12f);
-            tile.icon.setBackgroundTintList(ColorStateList.valueOf(tint));
+            tile.illustration.setImageResource(tool.illustration);
+            tile.illustration.setBackgroundColor(ColorUtils.blendARGB(requireContext().getColor(R.color.tile), accent, 0.09f));
             tile.title.setText(tool.title);
             tile.summary.setText(tool.summary);
             if (tool == ToolModule.LEVEL) tile.getRoot().setId(R.id.open_level);

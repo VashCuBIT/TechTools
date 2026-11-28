@@ -1,11 +1,45 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
-    <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:text="@string/calculator_description" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <Spinner android:id="@+id/formula" android:layout_marginVertical="12dp" android:minHeight="48dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/first_label" android:labelFor="@+id/first" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <EditText android:background="@drawable/bg_field" android:paddingHorizontal="14dp" android:layout_marginTop="4dp" android:layout_marginBottom="12dp" android:importantForAutofill="no" android:id="@id/first" android:inputType="numberDecimal|numberSigned" android:minHeight="48dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/second_label" android:labelFor="@+id/second" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <EditText android:background="@drawable/bg_field" android:paddingHorizontal="14dp" android:layout_marginTop="4dp" android:layout_marginBottom="12dp" android:importantForAutofill="no" android:id="@id/second" android:inputType="numberDecimal|numberSigned" android:minHeight="48dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/result" android:padding="18dp" android:background="@drawable/bg_readout" android:layout_marginTop="20dp" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium" android:textColor="@color/field_amber" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/formula_heading" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+        <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/formula"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@id/voltage">
+            <com.google.android.material.button.MaterialButton android:id="@+id/voltage"
+                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_voltage" android:contentDescription="@string/calc_voltage"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/current"
+                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_current" android:contentDescription="@string/calc_current"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/resistance"
+                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_resistance" android:contentDescription="@string/calc_resistance"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/power"
+                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_power" android:contentDescription="@string/calc_power"/>
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+        <LinearLayout android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_readout"
+            android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/calc_result"
+                android:textAppearance="@style/TextAppearance.Material3.LabelLarge" android:textColor="@color/text_secondary"/>
+            <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textAppearance="@style/TextAppearance.Material3.DisplaySmall" android:textColor="@color/field_amber"/>
+            <TextView android:id="@+id/equation" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+        </LinearLayout>
+        <TextView android:text="@string/calc_scope" android:textAppearance="@style/Text.TechTools.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"/>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:id="@+id/first_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/initial_current_hint" android:layout_marginTop="12dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/first" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
+                android:inputType="numberDecimal|numberSigned" android:imeOptions="actionNext" android:singleLine="true"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:id="@+id/second_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/initial_resistance_hint" android:layout_marginTop="12dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/second" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
+                android:inputType="numberDecimal|numberSigned" android:imeOptions="actionDone" android:singleLine="true"/>
+        </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 </ScrollView>

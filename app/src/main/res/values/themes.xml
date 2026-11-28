@@ -30,4 +30,15 @@
         <item name="checkedIconVisible">false</item>
         <item name="ensureMinTouchTargetSize">true</item>
     </style>
+    <style name="Widget.TechTools.Quantity" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:textColor">@color/quantity_ink</item>
+        <item name="backgroundTint">@color/quantity_fill</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
 </resources>

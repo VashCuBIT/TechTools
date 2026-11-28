@@ -22,7 +22,7 @@ public final class LevelSensorRepository implements SensorEventListener {
     private final float[] filtered = new float[3];
     private final float[] matrix = new float[9];
     private Sensor source;
-    private boolean running, initialized, gyroActive;
+    private boolean running, initialized, gyroActive, onEdge;
     private int nextSource;
     private long lastEventMs, lastUiMs, stableSince, gyroTimestamp;
     private float previousX, previousY, gyroSpeed;
@@ -60,6 +60,7 @@ public final class LevelSensorRepository implements SensorEventListener {
 
     private boolean registerNextSource() {
         initialized = false;
+        onEdge = false;
         gyroActive = false;
         gyroTimestamp = 0;
         stableSince = 0;
@@ -136,9 +137,12 @@ public final class LevelSensorRepository implements SensorEventListener {
         if (angles == null) return;
         boolean settled = Math.abs(angles[0] - instantaneous[0]) < 0.3f
                 && Math.abs(angles[1] - instantaneous[1]) < 0.3f;
+        float tilt = LevelMath.planeTilt(filtered[0], filtered[1], filtered[2]);
+        onEdge = LevelMath.useEdgeMode(tilt, onEdge);
+        float roll = (float) Math.toDegrees(Math.atan2(filtered[0], filtered[1]));
         listener.onReading(new LevelReading(Status.READY, angles[0], angles[1],
                 stableSince != 0 && now - stableSince >= 700 && settled,
-                filtered[2] > 0, type, gyroActive, now));
+                filtered[2] > 0, type, gyroActive, now, tilt, roll, onEdge));
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {

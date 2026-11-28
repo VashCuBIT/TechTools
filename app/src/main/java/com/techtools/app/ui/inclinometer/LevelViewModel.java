@@ -26,7 +26,7 @@ public class LevelViewModel extends AndroidViewModel {
     public void stop() { repository.stop(); }
     public boolean canCalibrate(LevelReading reading) {
         return reading != null && reading.status == LevelReading.Status.READY
-                && reading.stable && reading.faceUp
+                && !reading.onEdge && reading.stable && reading.faceUp
                 && SystemClock.elapsedRealtime() - reading.timestamp < 500;
     }
     public boolean calibrate() {

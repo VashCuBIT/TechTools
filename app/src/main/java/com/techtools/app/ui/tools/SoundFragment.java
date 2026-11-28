@@ -10,6 +10,8 @@ import android.media.AudioRecord;
 import android.media.MediaRecorder;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
+import com.techtools.app.databinding.SoundScaleBinding;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import java.util.Locale;
@@ -19,6 +21,7 @@ public final class SoundFragment extends InstrumentFragment {
     private final short[] samples = new short[2048];
     private final Handler handler = new Handler(Looper.getMainLooper());
     private AudioRecord recorder;
+    private SoundScaleBinding scale;
     private boolean startWhenResumed;
     private final ActivityResultLauncher<String> permission = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), granted -> {
@@ -28,11 +31,13 @@ public final class SoundFragment extends InstrumentFragment {
             });
 
     @Override protected void configure() {
+        scale = SoundScaleBinding.inflate(getLayoutInflater(), ui.visualization, true);
         ui.detail.setText(R.string.sound_guide);
         idle();
     }
 
     private void idle() {
+        ui.visualization.setVisibility(View.GONE);
         ui.reading.setText(R.string.sound_paused);
         action("Iniciar medição", () -> {
             if (requireContext().checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) start();
@@ -76,8 +81,11 @@ public final class SoundFragment extends InstrumentFragment {
             if (count > 0) {
                 double power = 0;
                 for (int i = 0; i < count; i++) power += (double) samples[i] * samples[i];
+                double db = power == 0 ? Double.NEGATIVE_INFINITY : 10 * Math.log10(power / count / (32768.0 * 32768.0));
+                scale.meter.setProgress((int) Math.round(90 + Math.max(-90, Math.min(0, db))));
+                ui.visualization.setVisibility(View.VISIBLE);
                 ui.reading.setText(power == 0 ? "Sem sinal" : String.format(Locale.getDefault(),
-                        "%.1f dBFS", 10 * Math.log10(power / count / (32768.0 * 32768.0))));
+                        "%.1f dBFS", db));
             }
             handler.postDelayed(this, 100);
         }
@@ -91,6 +99,8 @@ public final class SoundFragment extends InstrumentFragment {
         }
         if (ui != null) idle();
     }
+
+    @Override public void onDestroyView() { scale = null; super.onDestroyView(); }
 
     @Override public void onPause() { stop(); super.onPause(); }
 }

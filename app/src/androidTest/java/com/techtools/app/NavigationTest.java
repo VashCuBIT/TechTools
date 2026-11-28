@@ -21,7 +21,14 @@ public class NavigationTest {
             onView(withId(R.id.angle_x)).check(matches(isDisplayed()));
             scenario.recreate();
             onView(withId(R.id.angle_y)).check(matches(isDisplayed()));
-            onView(withId(R.id.reset)).perform(scrollTo(), click());
+            java.util.concurrent.atomic.AtomicBoolean flat = new java.util.concurrent.atomic.AtomicBoolean();
+            scenario.onActivity(activity -> flat.set(activity.findViewById(R.id.reset).getVisibility() == android.view.View.VISIBLE));
+            if (flat.get()) {
+                onView(withId(R.id.reset)).perform(scrollTo(), click());
+            } else {
+                onView(withId(R.id.horizon)).perform(scrollTo()).check(matches(isDisplayed()));
+                onView(withId(R.id.label_x)).check(matches(withText(R.string.edge_axis)));
+            }
             pressBack();
             onView(withId(R.id.open_level)).check(matches(isDisplayed()));
         }
@@ -34,6 +41,31 @@ public class NavigationTest {
             onView(withId(R.id.result)).check(matches(withText("12 V")));
             scenario.recreate();
             onView(withId(R.id.result)).check(matches(withText("12 V")));
+        }
+    }
+
+    @Test public void sensorDetailsCanBeExpandedAndClosed() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            onView(withId(R.id.open_level)).perform(scrollTo(), click());
+            onView(withId(R.id.toggle_details)).perform(scrollTo(), click());
+            onView(withId(R.id.source)).perform(scrollTo()).check(matches(isDisplayed()));
+            scenario.recreate();
+            onView(withId(R.id.toggle_details)).perform(scrollTo()).check(matches(withText(R.string.hide_level_details)));
+            onView(withId(R.id.toggle_details)).perform(click());
+            onView(withId(R.id.details)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+        }
+    }
+
+    @Test public void switchesFormulaAndRestoresPowerResult() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            onView(withText(R.string.calculator)).perform(scrollTo(), click());
+            onView(withId(R.id.power)).perform(scrollTo(), click());
+            onView(withId(R.id.first)).perform(replaceText("12"));
+            onView(withId(R.id.second)).perform(replaceText("2"));
+            onView(withId(R.id.result)).check(matches(withText("24 W")));
+            scenario.recreate();
+            onView(withId(R.id.power)).check(matches(isChecked()));
+            onView(withId(R.id.result)).check(matches(withText("24 W")));
         }
     }
 

@@ -1,0 +1,20 @@
+<resources>
+    <dimen name="compass_dial_size">196dp</dimen>
+    <string name="meter_min">−90 dBFS</string>
+    <string name="meter_max">0 dBFS</string>
+    <string name="formula_heading">Calcular</string>
+    <string name="calc_voltage">Tensão</string>
+    <string name="calc_current">Corrente</string>
+    <string name="calc_resistance">Resistência</string>
+    <string name="calc_power">Potência</string>
+    <string name="calc_result">Resultado</string>
+    <string name="initial_current_hint">Corrente (A)</string>
+    <string name="initial_resistance_hint">Resistência (Ω)</string>
+    <string name="calc_scope">Circuito resistivo em corrente contínua</string>
+    <string name="show_level_details">Ver detalhes do sensor</string>
+    <string name="hide_level_details">Ocultar detalhes do sensor</string>
+    <string name="unit_voltage">V</string>
+    <string name="unit_current">A</string>
+    <string name="unit_resistance">Ω</string>
+    <string name="unit_power">W</string>
+</resources>

@@ -1,16 +1,42 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/waiting" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textColor="@color/cyan" />
-        <com.techtools.app.components.BubbleLevelView android:id="@+id/bubble" android:background="@drawable/bg_readout" android:layout_marginBottom="18dp" android:layout_width="match_parent" android:layout_height="260dp" android:contentDescription="@string/bubble_description" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/axis_x" android:textAppearance="@style/Text.TechTools.Caption" />
-        <TextView android:id="@+id/angle_x" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_value" android:textAppearance="@style/TextAppearance.Material3.DisplaySmall" android:fontFamily="monospace" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/axis_y" android:textAppearance="@style/Text.TechTools.Caption" />
-        <TextView android:id="@+id/angle_y" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_value" android:textAppearance="@style/TextAppearance.Material3.DisplaySmall" android:fontFamily="monospace" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/level_instructions" android:textAppearance="@style/Text.TechTools.Body" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_readout" android:padding="16dp" android:orientation="vertical">
+            <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/waiting" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textColor="@color/cyan"/>
+            <com.techtools.app.components.BubbleLevelView android:id="@+id/bubble" android:layout_width="match_parent"
+                android:layout_height="200dp" android:contentDescription="@string/bubble_description"/>
+            <com.techtools.app.components.HorizonLevelView android:id="@+id/horizon" android:layout_width="match_parent"
+                android:layout_height="200dp" android:visibility="gone" android:importantForAccessibility="no"/>
+            <LinearLayout android:id="@+id/axes" android:baselineAligned="false" android:orientation="horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="4dp">
+                    <TextView android:id="@+id/angle_x" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/no_value" android:textColor="@color/text_primary" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
+                        android:fontFeatureSettings="tnum"/>
+                    <TextView android:id="@+id/label_x" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/axis_x"
+                        android:textAppearance="@style/TextAppearance.Material3.LabelSmall" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="4dp">
+                    <TextView android:id="@+id/angle_y" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/no_value" android:textColor="@color/text_primary" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
+                        android:fontFeatureSettings="tnum"/>
+                    <TextView android:id="@+id/label_y" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/axis_y"
+                        android:textAppearance="@style/TextAppearance.Material3.LabelSmall" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/instructions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/level_instructions" android:textAppearance="@style/Text.TechTools.Body" />
         <com.google.android.material.button.MaterialButton android:id="@+id/calibrate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/calibrate" android:enabled="false" />
         <com.google.android.material.button.MaterialButton android:id="@+id/reset" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reset" />
         <TextView android:id="@+id/calibration" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/calibration_default" android:textAppearance="@style/Text.TechTools.Body" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/toggle_details" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/show_level_details"/>
+        <LinearLayout android:id="@+id/details" android:orientation="vertical" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:visibility="gone">
         <TextView android:id="@+id/source" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textAppearance="@style/Text.TechTools.Body" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/level_note" android:textAppearance="@style/Text.TechTools.Body" />
+        <TextView android:id="@+id/scale_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/level_note" android:textAppearance="@style/Text.TechTools.Body" />
+        </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

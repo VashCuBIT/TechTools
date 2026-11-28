@@ -6,6 +6,8 @@
             <ImageView android:id="@+id/instrument_icon" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginBottom="16dp" android:importantForAccessibility="no"/>
             <TextView android:id="@+id/reading" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="@color/cyan" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"/>
+            <FrameLayout android:id="@+id/visualization" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:layout_marginTop="16dp" android:importantForAccessibility="noHideDescendants"/>
         </LinearLayout>
         <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:textAppearance="@style/Text.TechTools.Body"/>

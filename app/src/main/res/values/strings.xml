@@ -25,7 +25,7 @@
     <string name="no_value">—</string>
     <string name="calibrate">Calibrar referência</string>
     <string name="reset">Restaurar zero</string>
-    <string name="level_instructions">Apoie o celular com a tela para cima e aguarde a leitura estabilizar. Calibrar define a posição atual como zero relativo.</string>
+    <string name="level_instructions">Deite o celular com a tela para cima para usar a bolha. Coloque-o em pé para medir a inclinação da borda.</string>
     <string name="level_note">Estimativa para apoio técnico. A bolha usa escala de ±30°; os valores mostram a inclinação completa de cada eixo.</string>
     <string name="waiting">Aguardando leitura do sensor…</string>
     <string name="unavailable">Sem sensor compatível disponível. Este dispositivo não consegue medir inclinação.</string>
@@ -48,4 +48,11 @@
     <string name="absent">indisponível</string>
     <string name="bubble_description">Bolha do nível digital. Consulte os valores dos eixos abaixo.</string>
     <string name="calculator_description">Escolha a grandeza para um circuito resistivo em corrente contínua.</string>
+    <string name="edge_title">Inclinômetro</string>
+    <string name="edge_level">Inclinômetro · borda nivelada</string>
+    <string name="edge_moving">Inclinômetro · aguarde estabilizar</string>
+    <string name="edge_axis">BORDA INFERIOR</string>
+    <string name="edge_plane">PLANO DA TELA</string>
+    <string name="edge_instructions">Alinhe a borda inferior da tela à superfície. A linha móvel indica o horizonte. Deite o celular para voltar à bolha central.</string>
+    <string name="edge_note">Os dois ângulos usam a horizontal como referência. Uma borda nivelada marca 0° e uma tela totalmente em pé marca 90°.</string>
 </resources>

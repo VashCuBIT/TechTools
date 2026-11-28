@@ -7,6 +7,8 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.view.Surface;
+import android.view.View;
+import com.techtools.app.components.CompassDialView;
 import java.util.Locale;
 
 public final class CompassFragment extends InstrumentFragment implements SensorEventListener {
@@ -14,8 +16,11 @@ public final class CompassFragment extends InstrumentFragment implements SensorE
     private final float[] rotation = new float[9], screen = new float[9], angles = new float[3];
     private float[] gravity, magnetic;
     private SensorManager sensors;
+    private CompassDialView dial;
 
     @Override protected void configure() {
+        dial = new CompassDialView(requireContext());
+        ui.visualization.addView(dial, -1, getResources().getDimensionPixelSize(R.dimen.compass_dial_size));
         sensors = requireContext().getSystemService(SensorManager.class);
         ui.detail.setText(R.string.compass_guide);
     }
@@ -23,6 +28,7 @@ public final class CompassFragment extends InstrumentFragment implements SensorE
     @Override public void onResume() {
         super.onResume();
         gravity = magnetic = null;
+        ui.visualization.setVisibility(View.GONE);
         ui.reading.setText(R.string.compass_waiting);
         if (listen(Sensor.TYPE_ROTATION_VECTOR)) return;
         if (listen(Sensor.TYPE_ACCELEROMETER) && listen(Sensor.TYPE_MAGNETIC_FIELD)) return;
@@ -54,7 +60,14 @@ public final class CompassFragment extends InstrumentFragment implements SensorE
         SensorManager.remapCoordinateSystem(rotation, x, y, screen);
         SensorManager.getOrientation(screen, angles);
         int degrees = Math.floorMod(Math.round((float) Math.toDegrees(angles[0])), 360);
+        dial.setHeading(degrees);
+        ui.visualization.setVisibility(View.VISIBLE);
         ui.reading.setText(String.format(Locale.getDefault(), "%03d°  %s", degrees, POINTS[((degrees + 22) / 45) % 8]));
+    }
+
+    @Override public void onDestroyView() {
+        dial = null;
+        super.onDestroyView();
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
