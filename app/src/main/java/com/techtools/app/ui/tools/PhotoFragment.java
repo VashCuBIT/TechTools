@@ -4,8 +4,15 @@ import com.techtools.app.R;
 
 import android.content.ActivityNotFoundException;
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.media.ExifInterface;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.util.LruCache;
+import com.techtools.app.databinding.PhotoRowBinding;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import android.widget.ImageView;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -26,6 +33,12 @@ import java.util.Date;
 
 public final class PhotoFragment extends InstrumentFragment {
     private File directory;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final LruCache<File, Bitmap> thumbs = new LruCache<>(24);
+    private ExecutorService images;
+    private int previewRequest;
+    private PhotoRowBinding recent;
+    private MaterialButton album;
     private String pending;
     private final ActivityResultLauncher<Uri> camera = registerForActivityResult(
             new ActivityResultContracts.TakePicture(), this::finishCapture);
@@ -43,7 +56,10 @@ public final class PhotoFragment extends InstrumentFragment {
 
     @Override protected void configure() {
         action("Tirar fotografia", this::capture);
-        MaterialButton album = new MaterialButton(requireContext());
+        images = Executors.newFixedThreadPool(2);
+        recent = PhotoRowBinding.inflate(getLayoutInflater(), ui.panel, true);
+        recent.getRoot().setFocusable(true);
+        album = new MaterialButton(requireContext());
         album.setText(R.string.photo_open_album);
         album.setOnClickListener(view -> showAlbum());
         ui.panel.addView(album);
@@ -52,11 +68,20 @@ public final class PhotoFragment extends InstrumentFragment {
 
     private File[] photos() {
         File[] files = directory.listFiles((dir, name) -> name.endsWith(".jpg") && !name.endsWith(".pending.jpg"));
-        return files == null ? new File[0] : files;
+        if (files == null) return new File[0];
+        Arrays.sort(files, Comparator.comparingLong(File::lastModified).reversed().thenComparing(File::getName));
+        return files;
     }
 
     private void updateCount() {
-        int count = photos().length;
+        File[] files = photos();
+        int count = files.length;
+        album.setEnabled(count > 0);
+        recent.getRoot().setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+        if (count > 0) {
+            bindRow(recent, files[0]);
+            recent.getRoot().setOnClickListener(v -> openPhoto(files[0], date(files[0])));
+        }
         ui.reading.setText(count == 1 ? "1 fotografia" : count + " fotografias");
         ui.detail.setText(R.string.photo_private_storage);
     }
@@ -102,47 +127,68 @@ public final class PhotoFragment extends InstrumentFragment {
             ui.detail.setText(R.string.photo_empty_album);
             return;
         }
-        Arrays.sort(files, Comparator.comparingLong(File::lastModified).reversed());
-        String[] labels = new String[files.length];
-        DateFormat dates = DateFormat.getDateTimeInstance();
-        for (int i = 0; i < labels.length; i++) labels[i] = dates.format(new Date(files[i].lastModified()));
+        BaseAdapter adapter = new BaseAdapter() {
+            @Override public int getCount() { return files.length; }
+            @Override public File getItem(int position) { return files[position]; }
+            @Override public long getItemId(int position) { return position; }
+            @Override public View getView(int position, View convert, ViewGroup parent) {
+                PhotoRowBinding row = convert == null
+                        ? PhotoRowBinding.inflate(getLayoutInflater(), parent, false) : PhotoRowBinding.bind(convert);
+                bindRow(row, files[position]);
+                return row.getRoot();
+            }
+        };
         new AlertDialog.Builder(requireContext()).setTitle("Fotografias registradas")
-                .setItems(labels, (dialog, index) -> openPhoto(files[index], labels[index])).show();
+                .setAdapter(adapter, (dialog, index) -> openPhoto(files[index], date(files[index]))).show();
+    }
+
+    private String date(File file) {
+        return DateFormat.getDateTimeInstance().format(new Date(file.lastModified()));
+    }
+
+    private void bindRow(PhotoRowBinding row, File file) {
+        row.date.setText(date(file));
+        if (file.equals(row.thumb.getTag())) return;
+        row.thumb.setTag(file);
+        Bitmap cached = thumbs.get(file);
+        if (cached != null) { row.thumb.setImageBitmap(cached); return; }
+        row.thumb.setImageResource(R.drawable.ic_tool_camera);
+        ExecutorService owner = images;
+        owner.execute(() -> {
+            Bitmap bitmap = PhotoDecoder.read(file, 256);
+            main.post(() -> {
+                if (owner != images || bitmap == null) return;
+                thumbs.put(file, bitmap);
+                if (file.equals(row.thumb.getTag())) row.thumb.setImageBitmap(bitmap);
+            });
+        });
+    }
+
+    @Override public void onDestroyView() {
+        previewRequest++;
+        images.shutdownNow();
+        images = null;
+        recent = null;
+        album = null;
+        thumbs.evictAll();
+        super.onDestroyView();
     }
 
     private void openPhoto(File file, String date) {
-        BitmapFactory.Options options = new BitmapFactory.Options();
-        options.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(file.getPath(), options);
-        options.inJustDecodeBounds = false;
-        options.inSampleSize = 1;
-        while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > 1600) {
-            options.inSampleSize *= 2;
-        }
-        Bitmap preview = BitmapFactory.decodeFile(file.getPath(), options);
-        if (preview == null) {
-            ui.detail.setText(R.string.photo_open_failed);
-            return;
-        }
-        try {
-            ExifInterface exif = new ExifInterface(file.getPath());
-            int orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
-            Matrix rotation = new Matrix();
-            switch (orientation) {
-                case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: rotation.setScale(-1, 1); break;
-                case ExifInterface.ORIENTATION_FLIP_VERTICAL: rotation.setScale(1, -1); break;
-                case ExifInterface.ORIENTATION_ROTATE_180: rotation.setRotate(180); break;
-                case ExifInterface.ORIENTATION_ROTATE_90: rotation.setRotate(90); break;
-                case ExifInterface.ORIENTATION_ROTATE_270: rotation.setRotate(270); break;
-                case ExifInterface.ORIENTATION_TRANSPOSE: rotation.setRotate(90); rotation.postScale(-1, 1); break;
-                case ExifInterface.ORIENTATION_TRANSVERSE: rotation.setRotate(270); rotation.postScale(-1, 1); break;
-                default: break;
-            }
-            if (!rotation.isIdentity()) preview = Bitmap.createBitmap(preview, 0, 0,
-                    preview.getWidth(), preview.getHeight(), rotation, true);
-        } catch (IOException ignored) {
-            // Some camera apps omit orientation metadata.
-        }
+        int request = ++previewRequest;
+        setLoading(R.string.photo_opening);
+        images.execute(() -> {
+            Bitmap preview = PhotoDecoder.read(file, 1600);
+            main.post(() -> {
+                if (request != previewRequest || ui == null) return;
+                setLoading(0);
+                if (preview == null) { ui.detail.setText(R.string.photo_open_failed); return; }
+                displayPreview(preview, date);
+            });
+        });
+    }
+
+    private void displayPreview(Bitmap preview, String date) {
         ImageView image = new ImageView(requireContext());
         image.setAdjustViewBounds(true);
         image.setImageBitmap(preview);

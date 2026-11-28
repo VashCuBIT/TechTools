@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+    <ImageView android:id="@+id/thumb" android:layout_width="72dp" android:layout_height="64dp"
+        android:background="@drawable/bg_field" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+    <TextView android:id="@+id/date" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:layout_marginStart="14dp" android:textAppearance="@style/TextAppearance.Material3.BodyLarge"/>
+</LinearLayout>
