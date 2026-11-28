@@ -17,6 +17,11 @@ import java.util.Locale;
 public final class GpsFragment extends InstrumentFragment implements LocationListener {
     private LocationManager manager;
     private boolean listening;
+    private final android.os.Handler handler = new android.os.Handler(Looper.getMainLooper());
+    private final Runnable timeout = () -> {
+        stopListening();
+        ui.reading.setText(R.string.gps_timeout);
+    };
     private static final String FINE = Manifest.permission.ACCESS_FINE_LOCATION;
     private static final String COARSE = Manifest.permission.ACCESS_COARSE_LOCATION;
     private final ActivityResultLauncher<String[]> permission = registerForActivityResult(
@@ -52,18 +57,23 @@ public final class GpsFragment extends InstrumentFragment implements LocationLis
             ui.detail.setText(R.string.gps_enable_provider);
             return;
         }
-        ui.reading.setText(R.string.gps_waiting);
+        ui.reading.setText(R.string.no_value);
+        setLoading(R.string.gps_waiting);
         ui.detail.setText(provider.equals(LocationManager.GPS_PROVIDER) ? "Fonte: GPS · procure um local com céu aberto." : "Fonte: rede · posição estimada.");
         try {
             manager.requestLocationUpdates(provider, 1000, 0, this, Looper.getMainLooper());
             listening = true;
+            handler.postDelayed(timeout, 30000);
         } catch (SecurityException | IllegalArgumentException e) {
+            setLoading(0);
             ui.reading.setText(R.string.gps_unavailable);
         }
     }
 
     @Override public void onLocationChanged(Location fix) {
-        if (ui == null) return;
+        if (ui == null || !listening) return;
+        handler.removeCallbacks(timeout);
+        setLoading(0);
         ui.reading.setText(String.format(Locale.getDefault(), "%.5f°, %.5f°", fix.getLatitude(), fix.getLongitude()));
         String source = LocationManager.GPS_PROVIDER.equals(fix.getProvider()) ? "GPS" : "Rede";
         ui.detail.setText(String.format(Locale.getDefault(), "Latitude, longitude\nFonte: %s\nPrecisão estimada: %s",
@@ -74,6 +84,8 @@ public final class GpsFragment extends InstrumentFragment implements LocationLis
     @Override public void onProviderEnabled(String provider) { if (isResumed()) refresh(); }
     @Override public void onStatusChanged(String provider, int status, Bundle extras) { }
     private void stopListening() {
+        handler.removeCallbacks(timeout);
+        setLoading(0);
         if (listening) manager.removeUpdates(this);
         listening = false;
     }

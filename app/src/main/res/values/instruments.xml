@@ -29,4 +29,5 @@
     <string name="sound_waiting">Aguardando áudio…</string>
     <string name="sound_unavailable">Microfone indisponível</string>
     <string name="sound_interrupted">Leitura do microfone interrompida</string>
+    <string name="gps_timeout">Sem posição após 30 segundos. Tente atualizar em um local aberto.</string>
 </resources>

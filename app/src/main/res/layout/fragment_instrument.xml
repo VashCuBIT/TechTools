@@ -9,6 +9,14 @@
             <FrameLayout android:id="@+id/visualization" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:visibility="gone" android:layout_marginTop="16dp" android:importantForAccessibility="noHideDescendants"/>
         </LinearLayout>
+        <LinearLayout android:id="@+id/loading" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite" android:visibility="gone">
+            <ProgressBar android:layout_width="24dp" android:layout_height="24dp" android:indeterminate="true"
+                android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/loading_label" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textAppearance="@style/Text.TechTools.Body"/>
+        </LinearLayout>
         <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:textAppearance="@style/Text.TechTools.Body"/>
         <com.google.android.material.button.MaterialButton android:id="@+id/action"

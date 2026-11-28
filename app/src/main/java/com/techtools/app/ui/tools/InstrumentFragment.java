@@ -27,6 +27,12 @@ public abstract class InstrumentFragment extends Fragment {
 
     protected abstract void configure();
 
+    protected void setLoading(int message) {
+        if (ui == null) return;
+        if (message != 0) ui.loadingLabel.setText(message);
+        ui.loading.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
+    }
+
     protected void action(String label, Runnable listener) {
         ui.action.setText(label);
         ui.action.setVisibility(View.VISIBLE);
