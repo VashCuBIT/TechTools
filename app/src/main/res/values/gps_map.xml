@@ -1,0 +1,8 @@
+<resources>
+    <string name="gps_map_position">Mapa centrado na posição exibida</string>
+    <string name="gps_map_loading">Carregando o mapa</string>
+    <string name="gps_map_credit">© Colaboradores do OpenStreetMap</string>
+    <string name="gps_map_zoom_in">Ampliar mapa</string>
+    <string name="gps_map_zoom_out">Reduzir mapa</string>
+    <string name="gps_map_retry">Mapa incompleto · tentar novamente</string>
+</resources>
