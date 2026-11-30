@@ -7,7 +7,6 @@ import android.widget.LinearLayout;
 import android.widget.Space;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
 import com.techtools.app.MainActivity;
 import com.techtools.app.R;
@@ -59,9 +58,7 @@ public class DashboardFragment extends Fragment {
                 list.addView(row, size);
             }
             ItemModuleBinding tile = ItemModuleBinding.inflate(getLayoutInflater(), row, false);
-            int accent = requireContext().getColor(tool.group.accent);
-            tile.illustration.setImageResource(tool.illustration);
-            tile.illustration.setBackgroundColor(ColorUtils.blendARGB(requireContext().getColor(R.color.tile), accent, 0.09f));
+            tile.illustration.setImageResource(tool.icon);
             tile.title.setText(tool.title);
             tile.summary.setText(tool.summary);
             if (tool == ToolModule.LEVEL) tile.getRoot().setId(R.id.open_level);

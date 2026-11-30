@@ -8,7 +8,7 @@
     <string name="level_summary">Inclinação em dois eixos</string>
     <string name="compass_summary">Direção magnética</string>
     <string name="sound_summary">Intensidade do sinal</string>
-    <string name="network_summary">Conexão, IP e DNS</string>
+    <string name="network_summary">Latência e velocidade</string>
     <string name="gps_summary">Coordenadas e precisão</string>
     <string name="photo_summary">Captura e álbum</string>
     <string name="flash_summary">Controle do flash</string>
