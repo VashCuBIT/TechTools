@@ -6,4 +6,5 @@
     <color name="text_secondary">#A8BDCE</color>
     <color name="outline">#395266</color>
     <color name="success">#39DFAE</color>
+    <color name="launcher_background">#122939</color>
 </resources>

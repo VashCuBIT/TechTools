@@ -18,7 +18,8 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:icon="@drawable/ic_techtools"
+        android:icon="@mipmap/ic_techtools"
+        android:roundIcon="@mipmap/ic_techtools"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.TechTools">
