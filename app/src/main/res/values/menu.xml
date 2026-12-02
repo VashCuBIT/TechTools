@@ -12,7 +12,7 @@
     <string name="gps_summary">Coordenadas e precisão</string>
     <string name="photo_summary">Captura e álbum</string>
     <string name="flash_summary">Controle do flash</string>
-    <string name="calc_summary">Lei de Ohm e potência</string>
+    <string name="calc_summary">Circuitos, consumo e resistores</string>
     <color name="field_teal">#67DFCC</color>
     <color name="field_amber">#F4BD76</color>
     <color name="tile">#132232</color>

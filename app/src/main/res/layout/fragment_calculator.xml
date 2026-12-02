@@ -2,44 +2,112 @@
     android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
     <LinearLayout android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true"
         android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/formula_heading" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
-        <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/formula"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-            app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@id/voltage">
-            <com.google.android.material.button.MaterialButton android:id="@+id/voltage"
-                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_voltage" android:contentDescription="@string/calc_voltage"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/current"
-                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_current" android:contentDescription="@string/calc_current"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/resistance"
-                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_resistance" android:contentDescription="@string/calc_resistance"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/power"
-                style="@style/Widget.TechTools.Quantity" android:text="@string/unit_power" android:contentDescription="@string/calc_power"/>
-        </com.google.android.material.button.MaterialButtonToggleGroup>
+        <com.google.android.material.chip.ChipGroup android:id="@+id/modes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@id/mode_circuit"
+            app:chipSpacingHorizontal="6dp" app:chipSpacingVertical="0dp">
+            <com.google.android.material.chip.Chip android:id="@+id/mode_circuit" style="@style/Widget.TechTools.Filter" android:text="@string/calc_circuit"/>
+            <com.google.android.material.chip.Chip android:id="@+id/mode_energy" style="@style/Widget.TechTools.Filter" android:text="@string/calc_energy"/>
+            <com.google.android.material.chip.Chip android:id="@+id/mode_resistors" style="@style/Widget.TechTools.Filter" android:text="@string/calc_resistors"/>
+        </com.google.android.material.chip.ChipGroup>
         <LinearLayout android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_readout"
             android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/calc_result"
                 android:textAppearance="@style/TextAppearance.Material3.LabelLarge" android:textColor="@color/text_secondary"/>
             <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="4dp" android:textAppearance="@style/TextAppearance.Material3.DisplaySmall" android:textColor="@color/field_amber"/>
+            <TextView android:id="@+id/cost" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:visibility="gone"/>
             <TextView android:id="@+id/equation" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
         </LinearLayout>
-        <TextView android:text="@string/calc_scope" android:textAppearance="@style/Text.TechTools.Body"
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"/>
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:id="@+id/first_label" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="@string/initial_current_hint" android:layout_marginTop="12dp">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/first" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
-                android:inputType="numberDecimal|numberSigned" android:imeOptions="actionNext" android:singleLine="true"/>
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:id="@+id/second_label" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="@string/initial_resistance_hint" android:layout_marginTop="12dp">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/second" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
-                android:inputType="numberDecimal|numberSigned" android:imeOptions="actionDone" android:singleLine="true"/>
-        </com.google.android.material.textfield.TextInputLayout>
+        <LinearLayout android:id="@+id/circuit_panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/formula"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@id/voltage">
+                <com.google.android.material.button.MaterialButton android:id="@+id/voltage"
+                    style="@style/Widget.TechTools.Quantity" android:text="@string/unit_voltage" android:contentDescription="@string/calc_voltage"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/current"
+                    style="@style/Widget.TechTools.Quantity" android:text="@string/unit_current" android:contentDescription="@string/calc_current"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/resistance"
+                    style="@style/Widget.TechTools.Quantity" android:text="@string/unit_resistance" android:contentDescription="@string/calc_resistance"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/power"
+                    style="@style/Widget.TechTools.Quantity" android:text="@string/unit_power" android:contentDescription="@string/calc_power"/>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/known_power"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+                android:text="@string/calc_known_power" android:layout_marginTop="4dp"/>
+            <TextView android:text="@string/calc_scope" android:textAppearance="@style/Text.TechTools.Body"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"/>
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/first_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/initial_current_hint" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/first" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
+                    android:inputType="numberDecimal|numberSigned" android:digits="-0123456789.," android:imeOptions="actionNext" android:singleLine="true"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/second_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/initial_resistance_hint" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/second" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:importantForAutofill="no"
+                    android:inputType="numberDecimal|numberSigned" android:digits="-0123456789.," android:imeOptions="actionDone" android:singleLine="true"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/energy_panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/watts_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_watts">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/watts" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberDecimal|numberSigned"
+                    android:digits="-0123456789.," android:imeOptions="actionNext" android:singleLine="true" android:importantForAutofill="no"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/hours_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_hours">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/hours" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberDecimal|numberSigned"
+                    android:digits="-0123456789.," android:imeOptions="actionNext" android:singleLine="true" android:importantForAutofill="no"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/days_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_days">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/days" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberSigned"
+                    android:digits="-0123456789" android:imeOptions="actionNext" android:singleLine="true" android:importantForAutofill="no" android:text="@string/calc_default_days"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tariff_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_tariff">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/tariff" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberDecimal|numberSigned"
+                    android:digits="-0123456789.," android:imeOptions="actionDone" android:singleLine="true" android:importantForAutofill="no"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/resistors_panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/association"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@id/series">
+                <com.google.android.material.button.MaterialButton android:id="@+id/series" style="@style/Widget.TechTools.Quantity" android:text="@string/calc_series"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/parallel" style="@style/Widget.TechTools.Quantity" android:text="@string/calc_parallel"/>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/r_one_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_r_one">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/r_one" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberDecimal|numberSigned"
+                    android:digits="-0123456789.," android:imeOptions="actionNext" android:singleLine="true" android:importantForAutofill="no"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/r_two_label"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/calc_r_two">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/r_two" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="56dp" android:inputType="numberDecimal|numberSigned"
+                    android:digits="-0123456789.," android:imeOptions="actionDone" android:singleLine="true" android:importantForAutofill="no"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

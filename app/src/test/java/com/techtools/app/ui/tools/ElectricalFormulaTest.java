@@ -12,6 +12,12 @@ public class ElectricalFormulaTest {
         assertEquals(6, ElectricalFormula.POWER.calculate(12, 0.5), 0);
     }
 
+    @Test public void calculatesCurrentAndVoltageFromRatedPower() {
+        assertEquals(10, ElectricalFormula.CURRENT_FROM_POWER.calculate(1270, 127), 0);
+        assertEquals(127, ElectricalFormula.VOLTAGE_FROM_POWER.calculate(1270, 10), 0);
+        assertThrows(IllegalArgumentException.class, () -> ElectricalFormula.CURRENT_FROM_POWER.calculate(10, 0));
+    }
+
     @Test public void rejectsZeroDivisorsAndOverflow() {
         assertThrows(IllegalArgumentException.class, () -> ElectricalFormula.CURRENT.calculate(12, 0));
         assertThrows(IllegalArgumentException.class, () -> ElectricalFormula.RESISTANCE.calculate(0, 0));
