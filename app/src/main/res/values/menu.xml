@@ -11,7 +11,7 @@
     <string name="network_summary">Latência e velocidade</string>
     <string name="gps_summary">Coordenadas e precisão</string>
     <string name="photo_summary">Captura e álbum</string>
-    <string name="flash_summary">Controle do flash</string>
+    <string name="flash_summary">Luz contínua e código Morse</string>
     <string name="calc_summary">Circuitos, consumo e resistores</string>
     <color name="field_teal">#67DFCC</color>
     <color name="field_amber">#F4BD76</color>

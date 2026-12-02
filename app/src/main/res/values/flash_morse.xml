@@ -1,0 +1,15 @@
+<resources>
+    <string name="morse_title">Código Morse</string>
+    <string name="morse_message">Mensagem para sinalizar</string>
+    <string name="morse_send">Transmitir pelo flash</string>
+    <string name="morse_stop">Parar transmissão</string>
+    <string name="morse_example">Exemplo: SOS → ... --- ...</string>
+    <string name="morse_invalid">O caractere “%1$s” não tem sinal nesta lanterna.</string>
+    <string name="morse_active">Transmitindo em Morse</string>
+    <string name="morse_done">Mensagem transmitida.</string>
+    <string name="morse_cancelled">Transmissão interrompida.</string>
+    <string name="flash_on">Lanterna ligada</string>
+    <string name="flash_off">Lanterna desligada</string>
+    <string name="flash_enable">Ligar</string>
+    <string name="flash_disable">Desligar</string>
+</resources>
