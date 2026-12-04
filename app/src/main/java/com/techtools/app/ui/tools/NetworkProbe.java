@@ -10,62 +10,137 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.Random;
 
-/** Short foreground HTTPS test, bound to the network shown on screen. */
+/** Foreground HTTPS test, bound to the network shown on screen. */
 final class NetworkProbe {
     interface Listener {
-        void latency(double medianMs, double jitterMs);
-        void download(double mbps);
-        void upload(double mbps);
+        void sample(int seconds, int successes, int failures, double median, double jitter, double min, double max);
+        void measuringSpeed();
+        void failed(boolean upload);
+        void speed(boolean upload, double mbps);
+        void roundCompleted(boolean upload, double mbps);
     }
-    private static final int DOWN = 2_000_000, UP = 500_000;
+    private static final int DOWN = 500_000, UP = 125_000;
     private final Network network;
     private volatile boolean cancelled;
-    private volatile HttpURLConnection active;
+    static final int LIMIT_MS = 15_000;
+    private final long end = SystemClock.elapsedRealtime() + LIMIT_MS;
+    private final java.util.Set<HttpURLConnection> connections = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     NetworkProbe(Network network) { this.network = network; }
 
     void cancel() {
         cancelled = true;
-        HttpURLConnection connection = active;
-        if (connection != null) connection.disconnect();
+        // Some Android transports block in disconnect. Release them off the UI thread.
+        new Thread(() -> {
+            for (HttpURLConnection connection : connections) connection.disconnect();
+        }, "TechTools-close").start();
     }
 
     private void check() throws IOException {
-        if (cancelled || Thread.currentThread().isInterrupted()) throw new IOException("Cancelled");
+        if (SystemClock.elapsedRealtime() >= end || cancelled || Thread.currentThread().isInterrupted()) throw new IOException("Cancelled");
     }
 
     void run(Listener listener) throws IOException {
-        byte[] buffer = new byte[16384];
-        new Random().nextBytes(buffer);
-        transfer(0, false, buffer); // Warm DNS and TLS before measuring short HTTP requests.
-        double[] times = new double[4];
-        double variation = 0;
-        for (int i = 0; i < times.length; i++) {
-            times[i] = transfer(0, false, buffer);
-            if (i > 0) variation += Math.abs(times[i] - times[i-1]);
+        monitor(listener, new byte[1024]);
+        check();
+        listener.measuringSpeed();
+        new Thread(() -> measureSpeed(listener, false), "TechTools-download").start();
+        new Thread(() -> measureSpeed(listener, true), "TechTools-upload").start();
+    }
+
+    private void measureSpeed(Listener listener, boolean upload) {
+        try {
+            byte[] buffer = new byte[16384];
+            if (upload) new Random().nextBytes(buffer);
+            int bytes = upload ? UP : DOWN;
+            while (!cancelled && SystemClock.elapsedRealtime() < end) {
+                long started = SystemClock.elapsedRealtime();
+                double elapsed = transfer(bytes, upload, buffer, listener);
+                listener.roundCompleted(upload, mbps(bytes, elapsed));
+                long next = Math.min(end, started + 1250);
+                long wait = next - SystemClock.elapsedRealtime();
+                if (wait > 0) SystemClock.sleep(wait);
+            }
+        } catch (IOException | RuntimeException e) {
+            if (!cancelled && SystemClock.elapsedRealtime() < end) listener.failed(upload);
         }
-        Arrays.sort(times);
-        listener.latency((times[1] + times[2]) / 2, variation / (times.length - 1));
-        listener.download(mbps(DOWN, transfer(DOWN, false, buffer)));
-        new Random().nextBytes(buffer);
-        listener.upload(mbps(UP, transfer(UP, true, buffer)));
+    }
+
+    private void monitor(Listener listener, byte[] buffer) throws IOException {
+        final int intervalMs = 500;
+        double[] samples = new double[5];
+        int successes = 0, failures = 0, pairs = 0;
+        double variation = 0, previous = Double.NaN;
+        long start = SystemClock.elapsedRealtime();
+        long latencyEnd = start + 3000;
+        while (SystemClock.elapsedRealtime() < latencyEnd && successes + failures < samples.length) {
+            long next = Math.min(latencyEnd, SystemClock.elapsedRealtime() + intervalMs);
+            try {
+                double sample = transfer(0, false, buffer, null);
+                samples[successes++] = sample;
+                if (Double.isFinite(previous)) {
+                    variation += Math.abs(sample - previous);
+                    pairs++;
+                }
+                previous = sample;
+            } catch (IOException e) {
+                check();
+                failures++;
+                previous = Double.NaN;
+            }
+            double[] sorted = Arrays.copyOf(samples, successes);
+            Arrays.sort(sorted);
+            double median = successes == 0 ? Double.NaN :
+                    (sorted[(successes - 1) / 2] + sorted[successes / 2]) / 2;
+            listener.sample((int) Math.min(15, (SystemClock.elapsedRealtime() - start) / 1000),
+                    successes, failures, median, pairs == 0 ? Double.NaN : variation / pairs,
+                    successes == 0 ? Double.NaN : sorted[0], successes == 0 ? Double.NaN : sorted[successes - 1]);
+            long wait = next - SystemClock.elapsedRealtime();
+            if (wait > 0) SystemClock.sleep(wait);
+            check();
+        }
     }
 
     static double mbps(int bytes, double elapsedMs) { return bytes * 0.008 / elapsedMs; }
 
-    private double transfer(int bytes, boolean upload, byte[] buffer) throws IOException {
+    private static final class RateSampler {
+        final Listener listener;
+        final boolean upload;
+        long lastTime;
+        int lastBytes;
+
+        RateSampler(Listener listener, boolean upload, long start) {
+            this.listener = listener;
+            this.upload = upload;
+            this.lastTime = start;
+        }
+
+        void record(int count, int total) {
+            long now = SystemClock.elapsedRealtimeNanos();
+            long interval = now - lastTime;
+            if (interval <= 0 || count <= lastBytes || count > total) return;
+            if (interval < 150_000_000L && (count != total || lastBytes > 0)) return;
+            listener.speed(upload, mbps(count - lastBytes, interval / 1_000_000.0));
+            lastTime = now;
+            lastBytes = count;
+        }
+    }
+
+    private double transfer(int bytes, boolean upload, byte[] buffer, Listener listener) throws IOException {
         check();
         String path = upload ? "__up" : "__down?bytes=" + bytes;
         HttpURLConnection connection = (HttpURLConnection) network.openConnection(new URL("https://speed.cloudflare.com/" + path));
-        active = connection;
+        connections.add(connection);
         try {
             check();
             connection.setUseCaches(false);
             connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(6000);
-            connection.setReadTimeout(8000);
+            int remaining = (int) Math.max(1, end - SystemClock.elapsedRealtime());
+            connection.setConnectTimeout(Math.min(bytes == 0 ? 900 : 6000, remaining));
+            connection.setReadTimeout(Math.min(bytes == 0 ? 900 : 8000, remaining));
             connection.setRequestProperty("Accept-Encoding", "identity");
             long start = SystemClock.elapsedRealtimeNanos();
+            RateSampler sampler = listener == null ? null : new RateSampler(listener, upload, start);
             if (upload) {
                 connection.setRequestMethod("POST");
                 connection.setDoOutput(true);
@@ -74,7 +149,9 @@ final class NetworkProbe {
                 try (OutputStream out = connection.getOutputStream()) {
                     for (int sent = 0; sent < bytes; sent += buffer.length) {
                         check();
-                        out.write(buffer, 0, Math.min(buffer.length, bytes - sent));
+                        int size = Math.min(buffer.length, bytes - sent);
+                        out.write(buffer, 0, size);
+                        sampler.record(sent + size, bytes);
                     }
                 }
             }
@@ -85,6 +162,7 @@ final class NetworkProbe {
                 while ((read = in.read(buffer)) != -1) {
                     count += read;
                     check();
+                    if (!upload && sampler != null) sampler.record((int) count, bytes);
                     if (count > (upload ? 16384 : bytes)) throw new IOException("Unexpected response");
                 }
             }
@@ -92,7 +170,7 @@ final class NetworkProbe {
             return Math.max(0.001, (SystemClock.elapsedRealtimeNanos() - start) / 1_000_000.0);
         } finally {
             connection.disconnect();
-            active = null;
+            connections.remove(connection);
         }
     }
 }

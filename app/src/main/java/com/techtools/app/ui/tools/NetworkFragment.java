@@ -24,9 +24,12 @@ public final class NetworkFragment extends InstrumentFragment {
     private Network shownNetwork;
     private NetworkProbe active;
     private String connectionDetails = "";
+    private int failedSpeeds;
+    private boolean receivedDownload, receivedUpload;
+    private String stability = "";
     private String outcome = "";
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable deadline = () -> finish(R.string.probe_timeout);
+    private final Runnable deadline = () -> finish(receivedDownload && receivedUpload && failedSpeeds == 0 ? R.string.probe_complete : R.string.probe_timeout);
     private final ConnectivityManager.NetworkCallback changes = new ConnectivityManager.NetworkCallback() {
         @Override public void onAvailable(Network network) { refresh(); }
         @Override public void onLost(Network network) { refresh(); }
@@ -42,6 +45,7 @@ public final class NetworkFragment extends InstrumentFragment {
         // Keep the test controls above the interface, IP and DNS details.
         ui.panel.removeView(ui.action);
         ui.panel.addView(ui.action, ui.panel.indexOfChild(ui.detail));
+        clearMetrics();
         shownNetwork = null;
         outcome = "";
         action(getString(R.string.probe_start), this::startProbe);
@@ -62,10 +66,15 @@ public final class NetworkFragment extends InstrumentFragment {
     @Override public void onDestroyView() { dashboard = null; super.onDestroyView(); }
 
     private void clearMetrics() {
+        stability = "";
         dashboard.latency.setText(R.string.no_value);
         dashboard.jitter.setText(R.string.no_value);
         dashboard.download.setText(R.string.no_value);
         dashboard.upload.setText(R.string.no_value);
+    }
+
+    private void displayRate(boolean upload, double rate) {
+        (upload ? dashboard.upload : dashboard.download).setText(format(rate, "Mbps"));
     }
 
     private void startProbe() {
@@ -73,32 +82,43 @@ public final class NetworkFragment extends InstrumentFragment {
         if (shownNetwork == null || active != null) return;
         NetworkProbe probe = new NetworkProbe(shownNetwork);
         active = probe;
+        failedSpeeds = 0;
+        receivedDownload = receivedUpload = false;
         clearMetrics();
         outcome = "";
         showDetails();
         setLoading(R.string.probe_latency);
         action(getString(R.string.probe_cancel), () -> finish(R.string.probe_cancelled));
-        main.postDelayed(deadline, 30000);
+        main.postDelayed(deadline, NetworkProbe.LIMIT_MS);
         new Thread(() -> {
             try {
                 probe.run(new NetworkProbe.Listener() {
-                    public void latency(double latency, double jitter) {
+                    public void sample(int seconds, int successes, int failures, double median, double jitter,
+                                       double min, double max) {
                         postIfCurrent(probe, () -> {
-                            dashboard.latency.setText(format(latency, "ms"));
-                            dashboard.jitter.setText(format(jitter, "ms"));
-                            setLoading(R.string.probe_download);
+                            if (successes > 0) dashboard.latency.setText(format(median, "ms"));
+                            if (Double.isFinite(jitter)) dashboard.jitter.setText(format(jitter, "ms"));
+                            stability = getString(R.string.monitor_counts, successes, failures);
+                            if (successes > 0) stability += "\n" + getString(R.string.monitor_range, min, max);
+                            showDetails();
                         });
                     }
-                    public void download(double speed) {
+                    public void speed(boolean upload, double rate) {
+                        postIfCurrent(probe, () -> displayRate(upload, rate));
+                    }
+                    public void measuringSpeed() {
+                        postIfCurrent(probe, () -> setLoading(R.string.probe_parallel));
+                    }
+                    public void failed(boolean upload) {
                         postIfCurrent(probe, () -> {
-                            dashboard.download.setText(format(speed, "Mbps"));
-                            setLoading(R.string.probe_upload);
+                            if (++failedSpeeds == 2) finish(R.string.probe_failed);
                         });
                     }
-                    public void upload(double speed) {
+                    public void roundCompleted(boolean upload, double rate) {
                         postIfCurrent(probe, () -> {
-                            dashboard.upload.setText(format(speed, "Mbps"));
-                            finish(0);
+                            if (upload) receivedUpload = true;
+                            else receivedDownload = true;
+                            displayRate(upload, rate);
                         });
                     }
                 });
@@ -128,7 +148,7 @@ public final class NetworkFragment extends InstrumentFragment {
 
     private void showDetails() {
         String note = getString(R.string.probe_note);
-        ui.detail.setText((outcome.isEmpty() ? "" : outcome + "\n\n") + note + "\n\n" + connectionDetails);
+        ui.detail.setText((outcome.isEmpty() ? "" : outcome + "\n\n") + (stability.isEmpty() ? "" : stability + "\n\n") + note + "\n\n" + connectionDetails);
     }
 
     private void refresh() {

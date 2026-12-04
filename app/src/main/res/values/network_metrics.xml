@@ -3,13 +3,17 @@
     <string name="metric_jitter">Jitter (variação)</string>
     <string name="metric_download">Download</string>
     <string name="metric_upload">Upload</string>
-    <string name="probe_latency">Medindo latência HTTPS…</string>
+    <string name="probe_latency">1/2 · Medindo latência e jitter…</string>
     <string name="probe_download">Medindo download…</string>
     <string name="probe_upload">Medindo upload…</string>
     <string name="probe_start">Medir conexão</string>
     <string name="probe_cancel">Cancelar medição</string>
-    <string name="probe_note">Teste curto com a Cloudflare · cerca de 2,5 MB por medição. As velocidades incluem o tempo das requisições.</string>
+    <string name="probe_note">Primeiro, latência e jitter. Depois, download e upload em rodadas até completar 15 s. Até 7,5 MB de dados de teste com a Cloudflare. As velocidades incluem o tempo das requisições.</string>
     <string name="probe_failed">Não foi possível concluir a medição. Confira a conexão e tente novamente.</string>
     <string name="probe_cancelled">Medição cancelada.</string>
-    <string name="probe_timeout">A medição excedeu 30 segundos. Tente novamente.</string>
+    <string name="probe_timeout">Limite de 15 s atingido. Exibindo as medições disponíveis.</string>
+    <string name="probe_parallel">2/2 · Acompanhando download e upload…</string>
+    <string name="monitor_counts">Respostas: %1$d · Falhas HTTPS: %2$d</string>
+    <string name="monitor_range">Menor latência: %1$.1f ms · Maior: %2$.1f ms</string>
+    <string name="probe_complete">Medição concluída em 15 s.</string>
 </resources>
