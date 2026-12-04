@@ -27,6 +27,7 @@ public final class NetworkFragment extends InstrumentFragment {
     private int failedSpeeds;
     private boolean receivedDownload, receivedUpload;
     private String stability = "";
+    private double downloadRate, uploadRate, gaugeMax;
     private String outcome = "";
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable deadline = () -> finish(receivedDownload && receivedUpload && failedSpeeds == 0 ? R.string.probe_complete : R.string.probe_timeout);
@@ -67,6 +68,9 @@ public final class NetworkFragment extends InstrumentFragment {
 
     private void clearMetrics() {
         stability = "";
+        downloadRate = uploadRate = 0;
+        gaugeMax = 10;
+        drawMeters();
         dashboard.latency.setText(R.string.no_value);
         dashboard.jitter.setText(R.string.no_value);
         dashboard.download.setText(R.string.no_value);
@@ -74,7 +78,17 @@ public final class NetworkFragment extends InstrumentFragment {
     }
 
     private void displayRate(boolean upload, double rate) {
+        if (upload) uploadRate = rate;
+        else downloadRate = rate;
+        while (rate > gaugeMax) gaugeMax *= 2;
         (upload ? dashboard.upload : dashboard.download).setText(format(rate, "Mbps"));
+        drawMeters();
+    }
+
+    private void drawMeters() {
+        dashboard.downloadMeter.setProgress((int) Math.round(1000 * downloadRate / gaugeMax), true);
+        dashboard.uploadMeter.setProgress((int) Math.round(1000 * uploadRate / gaugeMax), true);
+        dashboard.meterScale.setText(getString(R.string.meter_scale, gaugeMax));
     }
 
     private void startProbe() {

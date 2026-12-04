@@ -4,6 +4,34 @@
         android:layout_width="match_parent" android:layout_height="wrap_content">
         <LinearLayout android:orientation="vertical" android:background="@drawable/bg_field" android:padding="10dp"
             android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
+            <TextView android:text="@string/metric_download" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
+            <TextView android:id="@+id/download" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/no_value" android:textColor="@color/field_teal" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:fontFeatureSettings="tnum"/>
+            <ProgressBar android:id="@+id/download_meter" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="8dp"
+                android:indeterminate="false" android:max="1000" android:progressTint="@color/cyan"
+                android:progressBackgroundTint="@color/outline" android:importantForAccessibility="no"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_field" android:padding="10dp" android:layout_marginStart="6dp"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
+            <TextView android:text="@string/metric_upload" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
+            <TextView android:id="@+id/upload" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/no_value" android:textColor="@color/field_teal" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:fontFeatureSettings="tnum"/>
+            <ProgressBar android:id="@+id/upload_meter" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="8dp"
+                android:indeterminate="false" android:max="1000" android:progressTint="@color/field_amber"
+                android:progressBackgroundTint="@color/outline" android:importantForAccessibility="no"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/meter_scale" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+        android:textColor="@color/text_secondary"/>
+    <LinearLayout android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="6dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_field" android:padding="10dp"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
             <TextView android:text="@string/metric_latency" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
             <TextView android:id="@+id/latency" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
@@ -14,23 +42,6 @@
             <TextView android:text="@string/metric_jitter" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
             <TextView android:id="@+id/jitter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-                android:text="@string/no_value" android:textColor="@color/field_teal" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:fontFeatureSettings="tnum"/>
-        </LinearLayout>
-    </LinearLayout>
-    <LinearLayout android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="6dp"
-        android:layout_width="match_parent" android:layout_height="wrap_content">
-        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_field" android:padding="10dp"
-            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
-            <TextView android:text="@string/metric_download" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
-            <TextView android:id="@+id/download" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-                android:text="@string/no_value" android:textColor="@color/field_teal" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:fontFeatureSettings="tnum"/>
-        </LinearLayout>
-        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_field" android:padding="10dp" android:layout_marginStart="6dp"
-            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
-            <TextView android:text="@string/metric_upload" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.LabelMedium" android:textColor="@color/text_secondary"/>
-            <TextView android:id="@+id/upload" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
                 android:text="@string/no_value" android:textColor="@color/field_teal" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:fontFeatureSettings="tnum"/>
         </LinearLayout>
     </LinearLayout>

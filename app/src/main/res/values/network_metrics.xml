@@ -15,5 +15,6 @@
     <string name="probe_parallel">2/2 · Acompanhando download e upload…</string>
     <string name="monitor_counts">Respostas: %1$d · Falhas HTTPS: %2$d</string>
     <string name="monitor_range">Menor latência: %1$.1f ms · Maior: %2$.1f ms</string>
+    <string name="meter_scale">Escala dos medidores: 0 – %1$.0f Mbps</string>
     <string name="probe_complete">Medição concluída em 15 s.</string>
 </resources>
