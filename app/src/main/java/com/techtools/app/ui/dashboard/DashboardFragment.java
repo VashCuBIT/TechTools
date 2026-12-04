@@ -60,7 +60,6 @@ public class DashboardFragment extends Fragment {
             ItemModuleBinding tile = ItemModuleBinding.inflate(getLayoutInflater(), row, false);
             tile.illustration.setImageResource(tool.icon);
             tile.title.setText(tool.title);
-            tile.summary.setText(tool.summary);
             if (tool == ToolModule.LEVEL) tile.getRoot().setId(R.id.open_level);
             tile.getRoot().setContentDescription(getString(tool.title) + ". " + getString(tool.summary));
             tile.getRoot().setOnClickListener(v -> ((MainActivity) requireActivity()).openModule(tool));

@@ -2,13 +2,13 @@
     <string name="calc_circuit">Circuito</string>
     <string name="calc_energy">Consumo</string>
     <string name="calc_resistors">Resistores</string>
-    <string name="calc_known_power">Usar potência conhecida (W)</string>
+    <string name="calc_known_power">Usar potência (W)</string>
     <string name="calc_watts">Potência do aparelho (W)</string>
     <string name="calc_hours">Uso por dia (h)</string>
     <string name="calc_days">Dias de uso</string>
     <string name="calc_default_days" translatable="false">30</string>
     <string name="calc_tariff">Tarifa opcional (R$/kWh)</string>
-    <string name="calc_energy_equation">Consumo = (W ÷ 1.000) × horas por dia × dias</string>
+    <string name="calc_energy_equation">kWh = (W ÷ 1.000) × horas por dia × dias</string>
     <string name="calc_cost">Custo estimado · %1$s</string>
     <string name="calc_series">Série</string>
     <string name="calc_parallel">Paralelo</string>
