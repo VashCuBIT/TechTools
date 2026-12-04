@@ -1,5 +1,7 @@
 package com.techtools.app.sensors;
 
+import com.techtools.app.data.model.LevelReading.Support;
+
 /** Pure Java geometry. Angles express each screen axis against the horizontal plane. */
 public final class LevelMath {
     private LevelMath() { }
@@ -30,6 +32,26 @@ public final class LevelMath {
 
     public static boolean useEdgeMode(float tiltDegrees, boolean alreadyOnEdge) {
         return alreadyOnEdge ? tiltDegrees > 45f : tiltDegrees >= 60f;
+    }
+
+    public static Support support(float tilt, float roll, Support previous) {
+        if (!useEdgeMode(tilt, previous != Support.FACE)) return Support.FACE;
+        float fromX = Math.abs(horizonAngle(roll, 0));
+        // Once an edge is selected, keep it through the 40–50° diagonal band.
+        if (previous == Support.EDGE_X && fromX < 50f) return Support.EDGE_X;
+        if (previous == Support.EDGE_Y && fromX > 40f) return Support.EDGE_Y;
+        return fromX <= 45f ? Support.EDGE_X : Support.EDGE_Y;
+    }
+
+    /** Signed inclination of the supported edge, positive when it rises to the viewer's right. */
+    public static float edgeSlope(float x, float y, Support support) {
+        if (support == Support.EDGE_Y) return x >= 0 ? -y : y;
+        return y >= 0 ? x : -x;
+    }
+
+    public static boolean verticalReference(Support support, int rotation) {
+        boolean axesSwapped = (rotation % 2) != 0;
+        return (support == Support.EDGE_Y) != axesSwapped;
     }
 
     /** Direction of the world horizon on the display. A line repeats every half turn. */

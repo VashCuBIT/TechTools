@@ -2,6 +2,7 @@ package com.techtools.app.ui.inclinometer;
 
 import android.hardware.Sensor;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
 import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
@@ -64,7 +65,7 @@ public class LevelFragment extends Fragment {
         binding.calibrate.setVisibility(calibrationVisibility);
         binding.reset.setVisibility(calibrationVisibility);
         binding.calibration.setVisibility(calibrationVisibility);
-        binding.labelX.setText(edge ? R.string.edge_axis : R.string.axis_x);
+        if (!edge) binding.labelX.setText(R.string.axis_x);
         binding.labelY.setText(edge ? R.string.edge_plane : R.string.axis_y);
         binding.instructions.setText(edge ? R.string.edge_instructions : R.string.level_instructions);
         binding.scaleNote.setText(edge ? R.string.edge_note : R.string.level_note);
@@ -78,7 +79,7 @@ public class LevelFragment extends Fragment {
     private void render(LevelReading reading) {
         if (binding == null) return;
         boolean ready = reading.status == LevelReading.Status.READY;
-        boolean edge = ready && reading.onEdge;
+        boolean edge = ready && reading.support != LevelReading.Support.FACE;
         if (edge != (binding.horizon.getVisibility() == View.VISIBLE)) showEdgeMode(edge);
         binding.calibrate.setEnabled(model.canCalibrate(reading));
         binding.calibration.setText(model.hasCalibration(reading.sensorType)
@@ -97,11 +98,18 @@ public class LevelFragment extends Fragment {
             binding.status.setText(message);
             return;
         }
-        int rotation = binding.getRoot().getDisplay() == null ? 0 : binding.getRoot().getDisplay().getRotation();
+        Display display = binding.getRoot().getDisplay();
+        if (display == null) return;
+        int rotation = display.getRotation();
         if (edge) {
-            float slope = LevelMath.toScreen(reading.x, reading.y, rotation)[0];
+            Display.Mode mode = display.getMode();
+            boolean naturalPortrait = mode.getPhysicalHeight() >= mode.getPhysicalWidth();
+            boolean longEdge = (reading.support == LevelReading.Support.EDGE_Y) == naturalPortrait;
+            binding.labelX.setText(longEdge ? R.string.edge_long : R.string.edge_short);
+            float slope = LevelMath.edgeSlope(reading.x, reading.y, reading.support);
             boolean level = reading.stable && Math.abs(slope) <= 1f;
-            binding.horizon.setReading(LevelMath.horizonAngle(reading.naturalRoll, rotation), level);
+            binding.horizon.setReading(LevelMath.horizonAngle(reading.naturalRoll, rotation),
+                    LevelMath.verticalReference(reading.support, rotation), level);
             binding.angleX.setText(angleLabel(slope));
             binding.angleY.setText(angleLabel(reading.planeTilt));
             binding.status.setText(!reading.stable ? R.string.edge_moving : level ? R.string.edge_level : R.string.edge_title);

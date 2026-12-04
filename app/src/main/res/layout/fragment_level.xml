@@ -5,9 +5,9 @@
             <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/waiting" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" android:textColor="@color/cyan"/>
             <com.techtools.app.components.BubbleLevelView android:id="@+id/bubble" android:layout_width="match_parent"
-                android:layout_height="200dp" android:contentDescription="@string/bubble_description"/>
+                android:layout_height="@dimen/level_gauge_height" android:contentDescription="@string/bubble_description"/>
             <com.techtools.app.components.HorizonLevelView android:id="@+id/horizon" android:layout_width="match_parent"
-                android:layout_height="200dp" android:visibility="gone" android:importantForAccessibility="no"/>
+                android:layout_height="@dimen/level_gauge_height" android:visibility="gone" android:importantForAccessibility="no"/>
             <LinearLayout android:id="@+id/axes" android:baselineAligned="false" android:orientation="horizontal"
                 android:layout_width="match_parent" android:layout_height="wrap_content">
                 <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:padding="4dp">

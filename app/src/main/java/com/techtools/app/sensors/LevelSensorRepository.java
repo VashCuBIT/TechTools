@@ -10,6 +10,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import com.techtools.app.data.model.LevelReading;
 import static com.techtools.app.data.model.LevelReading.Status;
+import com.techtools.app.data.model.LevelReading.Support;
 
 /** Owns sensor lifecycle. All callbacks run on the main thread at at most 20 UI updates/s. */
 public final class LevelSensorRepository implements SensorEventListener {
@@ -22,7 +23,8 @@ public final class LevelSensorRepository implements SensorEventListener {
     private final float[] filtered = new float[3];
     private final float[] matrix = new float[9];
     private Sensor source;
-    private boolean running, initialized, gyroActive, onEdge;
+    private boolean running, initialized, gyroActive;
+    private Support support = Support.FACE;
     private int nextSource;
     private long lastEventMs, lastUiMs, stableSince, gyroTimestamp;
     private float previousX, previousY, gyroSpeed;
@@ -60,7 +62,7 @@ public final class LevelSensorRepository implements SensorEventListener {
 
     private boolean registerNextSource() {
         initialized = false;
-        onEdge = false;
+        support = Support.FACE;
         gyroActive = false;
         gyroTimestamp = 0;
         stableSince = 0;
@@ -138,11 +140,11 @@ public final class LevelSensorRepository implements SensorEventListener {
         boolean settled = Math.abs(angles[0] - instantaneous[0]) < 0.3f
                 && Math.abs(angles[1] - instantaneous[1]) < 0.3f;
         float tilt = LevelMath.planeTilt(filtered[0], filtered[1], filtered[2]);
-        onEdge = LevelMath.useEdgeMode(tilt, onEdge);
         float roll = (float) Math.toDegrees(Math.atan2(filtered[0], filtered[1]));
+        support = LevelMath.support(tilt, roll, support);
         listener.onReading(new LevelReading(Status.READY, angles[0], angles[1],
                 stableSince != 0 && now - stableSince >= 700 && settled,
-                filtered[2] > 0, type, gyroActive, now, tilt, roll, onEdge));
+                filtered[2] > 0, type, gyroActive, now, tilt, roll, support));
     }
 
     @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {

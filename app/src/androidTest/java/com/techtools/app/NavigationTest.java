@@ -27,7 +27,8 @@ public class NavigationTest {
                 onView(withId(R.id.reset)).perform(scrollTo(), click());
             } else {
                 onView(withId(R.id.horizon)).perform(scrollTo()).check(matches(isDisplayed()));
-                onView(withId(R.id.label_x)).check(matches(withText(R.string.edge_axis)));
+                onView(withId(R.id.label_x)).check(matches(org.hamcrest.Matchers.anyOf(
+                        withText(R.string.edge_long), withText(R.string.edge_short))));
             }
             pressBack();
             onView(withId(R.id.open_level)).check(matches(isDisplayed()));

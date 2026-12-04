@@ -12,7 +12,7 @@ public final class HorizonLevelView extends View {
     private final Paint pen = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int outline, reference, accent, aligned;
     private float angle;
-    private boolean level;
+    private boolean level, verticalReference;
 
     public HorizonLevelView(Context context, AttributeSet attributes) {
         super(context, attributes);
@@ -22,8 +22,9 @@ public final class HorizonLevelView extends View {
         aligned = context.getColor(R.color.success);
     }
 
-    public void setReading(float angle, boolean level) {
+    public void setReading(float angle, boolean verticalReference, boolean level) {
         this.angle = angle;
+        this.verticalReference = verticalReference;
         this.level = level;
         invalidate();
     }
@@ -47,8 +48,12 @@ public final class HorizonLevelView extends View {
         pen.setStrokeCap(Paint.Cap.ROUND);
         pen.setStrokeWidth(3);
         pen.setColor(reference);
-        canvas.drawLine(-114, 0, -83, 0, pen);
-        canvas.drawLine(83, 0, 114, 0, pen);
+        canvas.save();
+        if (verticalReference) canvas.rotate(90);
+        float markerEnd = verticalReference ? 94 : 114;
+        canvas.drawLine(-markerEnd, 0, -83, 0, pen);
+        canvas.drawLine(83, 0, markerEnd, 0, pen);
+        canvas.restore();
         canvas.rotate(angle);
         pen.setColor(level ? aligned : accent);
         canvas.drawLine(-77, 0, -5, 0, pen);
