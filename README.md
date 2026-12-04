@@ -1,102 +1,89 @@
 # TechTools — Smart Utility Kit
 
-Aplicativo Android nativo para o projeto individual de **Programação 3**, com entrega prevista em **05/12/2026 via GitHub**. Primeiro marco: dashboard modular e nível digital/inclinômetro. Repositório local; publicação remota depende de autorização do autor.
+Aplicativo Android nativo em Java e XML que reúne oito ferramentas de medição, diagnóstico e utilidades. Projeto individual de **Programação 3**, versão **0.1.0**, para entrega pelo GitHub em **05/12/2026**.
 
-## Implementado
+<img src="docs/screenshots/dashboard.png" alt="Menu do TechTools com filtros e as oito ferramentas" width="300">
 
-- Java, XML, Material Design 3 e View Binding; package `com.techtools.app`.
-- Tema Dark Industrial: fundo `#0B1220`, superfície `#132334`, azul-ciano `#38BDF8`, texto `#F0F6FF`, verde de nivelamento `#39DFAE`.
-- Dashboard com oito ferramentas. Além do nível digital:
-  - Bússola magnética e monitor de ruído relativo em dBFS.
-  - Diagnóstico da conexão ativa (transporte, IP e DNS) e localização com coordenadas e precisão estimada.
-  - Registro fotográfico com álbum privado, controle da lanterna e calculadora de tensão, corrente, resistência e potência.
-- Inclinação em dois eixos, instrumento desenhado em Canvas, indicação de estabilidade e tolerância de 1° por eixo.
-- Seleção de sensores em tempo de execução, filtro, calibração persistente, restauração de zero, tratamento de sensor ausente ou sem eventos.
-- Sensores desligados ao sair do instrumento ou colocar o app em segundo plano. Microfone e localização solicitam permissão dentro das respectivas ferramentas. A câmera do sistema realiza a captura fotográfica.
+## Executar no Windows, macOS ou Linux
 
-## Abrir no Android Studio
+O computador compila o projeto e pode hospedar um emulador. O TechTools roda em Android 8.0 ou superior, no emulador ou em um celular. As etapas pelo Android Studio são comuns aos três sistemas. [Instalação e requisitos do Android Studio](https://developer.android.com/studio/install).
 
-1. Use **Open** e selecione a pasta `techtools-android` que contém `settings.gradle.kts`.
-2. Em **Settings > Build, Execution, Deployment > Build Tools > Gradle**, selecione um **Gradle JDK 17**. O código é Java; os arquivos `.kts` configuram apenas o build.
-3. Em **SDK Manager**, instale **Android SDK Platform 35**, **Build-Tools 35.0.0**, **Platform-Tools** e, para emulação, **Android Emulator** e uma imagem de sistema API 26 ou superior.
-4. Em cada máquina, configure `sdk.dir` pelo SDK mostrado no Android Studio ou remova somente esse arquivo para o Studio recriá-lo. Ele não é versionado.
-5. Faça **Sync Project with Gradle Files**. A primeira sincronização precisa de internet para baixar dependências do Google e Maven Central.
-6. Selecione a configuração **app**, escolha o dispositivo e pressione **Run ▶**.
+1. Instale o Git e o Android Studio. No terminal, clone o repositório e entre na pasta criada.
 
-Versões fixadas: **AGP 8.9.2**, **Gradle Wrapper 8.11.1**, **JDK 17**, **compile/target SDK 35**, **min SDK 26 (Android 8.0)**. Não é necessário instalar Gradle globalmente. Preserve essas versões durante o primeiro marco; atualizações podem ser tratadas separadamente.
+   ```bash
+   git clone https://github.com/VashCuBIT/TechTools.git
+   cd TechTools
+   ```
 
-## Compilar e testar pelo terminal
+2. No Android Studio, escolha **Open** e selecione a pasta que contém `settings.gradle.kts`. No **SDK Manager**, instale **Android SDK Platform 35**, **Android SDK Build-Tools 35.0.0** e **Android SDK Platform-Tools**. Para usar um emulador, instale também **Android Emulator** e crie um dispositivo no **Device Manager**. O app requer Android 8.0 (API 26) ou superior.
+3. Em **Settings → Build, Execution, Deployment → Build Tools → Gradle**, selecione um JDK 17 ou 21 para o Gradle. O código usa Java 17. O Gradle Wrapper 8.11.1 e o Android Gradle Plugin 8.9.2 já estão definidos no projeto.
+4. Execute **Sync Project with Gradle Files**. O primeiro build precisa de internet para baixar o Gradle e as dependências. Se o Studio pedir o caminho do SDK, use o indicado em **SDK Manager → Android SDK Location**. O Android Studio grava esse caminho em `local.properties` na raiz. Ao trocar de computador, deixe o Studio configurar o SDK local.
+5. Inicie o emulador ou conecte um celular conforme as instruções abaixo. Escolha **app**, selecione o dispositivo e pressione **Run ▶**.
 
-PowerShell, dentro da pasta do projeto:
+## Compilar pelo terminal
+
+Use o **Gradle Wrapper** incluído no repositório. Os exemplos abaixo configuram a sessão atual do terminal. Se o Studio ou o SDK estiverem instalados em outra pasta, ajuste os caminhos. Use a pasta do SDK indicada no SDK Manager. [Variáveis de ambiente do Android](https://developer.android.com/tools/variables).
+
+**Windows · PowerShell**
 
 ```powershell
-# Ajuste para o JDK 17 instalado na sua máquina.
-$env:JAVA_HOME = 'C:\caminho\para\jdk-17'
+$env:JAVA_HOME = "$env:ProgramFiles\Android\Android Studio\jbr"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
 .\gradlew.bat --version
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-.\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-O último comando exige um emulador aberto ou celular autorizado. Linux/macOS: `chmod +x gradlew` e substitua `.\gradlew.bat` por `./gradlew`. Resultado: `app/build/outputs/apk/debug/app-debug.apk`. É um APK de desenvolvimento, assinado com chave de debug, adequado para testes locais.
+**macOS · Terminal (zsh ou bash)**
 
-## Testar em celular físico
-
-1. Use um aparelho Android 8.0 ou superior. Ative **Opções do desenvolvedor > Depuração USB**.
-2. Conecte por um cabo USB de dados e aceite no celular a autorização de depuração. No Windows, alguns fabricantes exigem driver USB próprio.
-3. Selecione o aparelho no Android Studio e pressione **Run**. Alternativa, com `adb` do SDK no PATH:
-
-```powershell
-adb devices -l
-.\gradlew.bat :app:installDebug
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+./gradlew --version
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-4. Abra **Nível digital**, apoie o aparelho com a tela voltada para cima e aguarde estabilizar. Incline para os lados e para frente/trás; confira a resposta dos dois eixos.
-5. Em uma superfície de referência estável, toque em **Calibrar referência**. A posição atual passa a ser zero relativo. Reabra o app para confirmar a persistência; **Restaurar zero** remove as referências salvas.
-6. Execute o roteiro em [docs/TESTING.md](docs/TESTING.md), registrando modelo, versão Android e sensor escolhido. Capas salientes e o conjunto de câmeras podem impedir contato plano; considere isso ao comparar com um nível físico.
+**Linux · bash** (exemplo para o Studio instalado em `/opt/android-studio`)
 
-No emulador, **Extended controls > Virtual sensors > Device Pose** permite variar a orientação. Isso valida a resposta a dados simulados, mas não determina a precisão dos sensores reais.
-
-## Organização e extensão
-
-```text
-app/src/main/java/com/techtools/app/
-  MainActivity.java             Navegação e barras do sistema
-  ui/dashboard/                 Catálogo e destinos planejados
-  ui/inclinometer/              Fragment + ViewModel
-  sensors/                      SensorManager e matemática pura
-  data/model/                   Estado de leitura e catálogo
-  data/repository/              Persistência da calibração
-  components/                   Instrumento Canvas reutilizável
+```bash
+export JAVA_HOME="/opt/android-studio/jbr"
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+./gradlew --version
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-MVVM simplificada: a View observa `LiveData` do `LevelViewModel`; o repositório gerencia sensores e emite estados imutáveis. `CalibrationStore` encapsula `SharedPreferences`. A geometria independe de Android e tem testes JVM. Os módulos são pacotes lógicos dentro de `:app`, sem dividir prematuramente o build em vários módulos Gradle.
+Execute os comandos na pasta que contém `settings.gradle.kts`. Nos três sistemas, o APK de demonstração é gerado em **`app/build/outputs/apk/debug/app-debug.apk`**. No macOS e no Linux, se o projeto foi transferido por ZIP e o terminal indicar permissão negada, execute `chmod +x gradlew`.
 
-As novas ferramentas ficam em `ui/tools/`. O catálogo usa `ToolModule` e a navegação é resolvida em `MainActivity.openModule()`.
+### Instalar no celular
 
-## Entrega e próximos passos
+Ative **Opções do desenvolvedor → Depuração USB** no celular, conecte um cabo USB de dados e desbloqueie a tela. Aceite a autorização de depuração e confirme que o aparelho aparece com o estado `device`.
 
-| Período sugerido | Marco |
-| --- | --- |
-| 25–26/11 | Validar esta fundação em aparelho físico e ajustar estabilidade/calibração |
-| 27–28/11 | Bússola e monitor de ruído; microfone com permissão em tempo de execução |
-| 29–30/11 | Diagnóstico de redes e GPS; estados offline e permissões |
-| 01–02/12 | Registro fotográfico, lanterna e calculadora elétrica |
-| 03/12 | Integração e diagnóstico dos sensores disponíveis |
-| 04/12 | Testes de regressão, screenshots, README e preparação da entrega |
-| 05/12 | Revisão final e entrega pelo GitHub após autorização |
+| Ação | Windows (PowerShell) | macOS ou Linux |
+|---|---|---|
+| Verificar o aparelho | `adb devices -l` | `adb devices -l` |
+| Instalar no aparelho | `.\gradlew.bat :app:installDebug` | `./gradlew :app:installDebug` |
 
-As oito ferramentas estão integradas. A validação em aparelho físico inclui comparar o norte magnético, observar a resposta do microfone, obter posição a céu aberto, abrir uma foto salva e verificar o desligamento do flash ao sair.
+Abra **TechTools** na lista de aplicativos. Se aparecer `unauthorized`, desbloqueie o aparelho e aceite a solicitação de depuração. Para executar os testes de interface, use um emulador ou dispositivo de testes e siga o [roteiro de validação](docs/TESTING.md).
 
-A branch principal é `main`. Use `git log --oneline` e `git status` para conferir o histórico e as alterações. Não versione `local.properties`, chaves de assinatura ou pastas de build.
+## O que experimentar
 
-## Referências técnicas
+| Ferramenta | Como usar |
+|---|---|
+| Nível digital | Com a tela para cima, observe a bolha e calibre sobre uma superfície de referência. Apoie o aparelho na borda curta ou longa para medir a inclinação dessa borda. |
+| Bússola | Mantenha a tela para cima e gire o aparelho. O mostrador indica o rumo em graus em relação ao norte magnético. |
+| Monitor de ruído | Autorize o microfone e compare o sinal em silêncio e durante a fala. A escala em dBFS representa o nível digital relativo do microfone. |
+| Diagnóstico de redes | Toque em **Medir conexão**. O app mede latência e jitter e depois acompanha download e upload em rodadas. O teste dura até 15 s e pode usar até 7,5 MB com a Cloudflare. |
+| Localização GPS | Autorize a localização. Confira as coordenadas, a fonte, a precisão estimada e a posição no mapa. O carregamento de novas áreas do mapa usa internet. |
+| Registro fotográfico | Tire uma foto com a câmera do sistema. Abra os registros para ver miniaturas e datas ou toque em uma foto para ampliá-la. O álbum fica no armazenamento privado do app. |
+| Lanterna | Ligue o flash continuamente ou digite uma mensagem em código Morse. Experimente `SOS` e use **Parar transmissão** para interromper. |
+| Calculadora elétrica | Alterne entre circuito, consumo e resistores. Em **Consumo**, 1.500 W por 0,5 hora ao dia durante 30 dias resultam em 22,5 kWh. Com tarifa de R$ 0,80/kWh, o custo estimado é R$ 18,00. |
 
-- [Compatibilidade do Android Gradle Plugin 8.9](https://developer.android.com/build/releases/agp-8-9-0-release-notes).
-- [Visão geral e ciclo de vida dos sensores Android](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview).
-- [Sensores de movimento e vetores de rotação](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion).
+A disponibilidade de sensores, câmera e flash varia por aparelho. A precisão física das medições exige comparação com uma referência real.
 
-Medições são estimativas para apoio técnico; a calibração define uma referência relativa, sem certificação metrológica.
+## Documentação
 
-## Evidências do primeiro marco
-
-Consulte [docs/VALIDATION.md](docs/VALIDATION.md) para o resultado da compilação e dos testes. Capturas reais do aplicativo no emulador: [dashboard](docs/screenshots/dashboard.png) e [nível digital](docs/screenshots/level.png). Os valores dessas capturas vêm de sensores simulados.
+- [Arquitetura](docs/ARCHITECTURE.md) — navegação, sensores, armazenamento e serviços externos.
+- [Roteiro de testes](docs/TESTING.md) — comandos e resultados esperados por ferramenta.
+- [Evidências de validação](docs/VALIDATION.md) — ambiente, resultados automatizados e verificações pendentes em hardware.

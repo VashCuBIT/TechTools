@@ -1,8 +1,14 @@
-# Decisões do primeiro marco
+# Arquitetura do TechTools
 
-## Fluxo e ciclo de vida
+O aplicativo usa um módulo Gradle, `:app`, com o pacote `com.techtools.app`. A interface combina layouts XML, Material 3, View Binding e componentes desenhados em Canvas. O diretório [imagens](../imagens/) é registrado como fonte de recursos Android e contém os ícones, o ícone adaptativo e a imagem WebP do catálogo.
 
-`SensorManager → LevelSensorRepository → LevelReading → LevelViewModel/LiveData → LevelFragment → BubbleLevelView`.
+## Navegação e responsabilidades
+
+`MainActivity` hospeda os fragments. `DashboardFragment` cria os cartões a partir de `ToolModule`, preserva o filtro ativo e encaminha a seleção a `MainActivity.openModule()`. O nível usa MVVM com `LiveData`. As demais ferramentas estão em `ui/tools/` e compartilham a tela de instrumento quando apropriado.
+
+## Fluxo do nível digital
+
+`SensorManager → LevelSensorRepository → LevelReading → LevelViewModel/LiveData → LevelFragment → BubbleLevelView ou HorizonLevelView`.
 
 `onResume()` inicia a coleta; `onPause()` remove listeners e o watchdog. `onCleared()` também encerra a coleta. O Fragment observa com `getViewLifecycleOwner()` e descarta o binding em `onDestroyView()`. O ViewModel usa apenas o contexto de Application, sem reter Activity ou View. A Activity restaura o back stack nativo do FragmentManager após recriação.
 
@@ -33,10 +39,19 @@ Calibrar salva dois offsets nos eixos naturais, associados ao tipo de sensor. De
 
 A bolha se move para a borda elevada, contrária à projeção da gravidade. Sua escala visual é ±30° com limite circular, enquanto os números preservam o valor calculado. Nivelado significa ±1° por eixo **e** leitura estável com tela para cima.
 
-## Identidade e acessibilidade
+### Apoio na borda
 
-Material 3 escuro, superfícies azul-profundo, linhas ciano e verde para nivelamento. O ícone vetorial retoma a ferramenta dentro do hexágono da proposta original. Textos de status acompanham as cores; números ficam em TextViews acessíveis, sem anúncios contínuos que sobrecarreguem o TalkBack. Telas roláveis e insets das barras do sistema suportam paisagem e fontes ampliadas. O dashboard usa apenas o desenho estático do mostrador, sem simular uma medição ativa.
+A gravidade filtrada determina quando alternar da bolha para o horizonte. Ao apoiar o celular, o app seleciona o eixo paralelo à borda. Uma faixa de histerese evita oscilações entre bordas perto da diagonal. Os marcadores acompanham a rotação da tela. A calibração de zero da bolha é aplicada no modo plano.
 
-## Limites deste marco
+## Outras ferramentas
 
-Sem histórico, exportação de medidas, captura fotográfica ou permissões de microfone/localização. Sem serviço em segundo plano. Sem backend. As telas planejadas não solicitam acesso ao hardware. O SDK alvo é 35 para este build reproduzível; requisitos de uma futura publicação em loja precisam ser revistos à época.
+| Componente | Responsabilidade |
+|---|---|
+| `CompassFragment` e `SoundFragment` | A bússola usa sensores de orientação do aparelho. O monitor calcula o nível relativo do microfone em dBFS e descarta o áudio. |
+| `NetworkFragment` e `NetworkProbe` | O fragmento exibe os resultados e cancela a medição ao sair. A sonda vincula requisições HTTPS à rede ativa. Primeiro coleta amostras para a mediana da latência e a variação entre respostas sucessivas. Depois mede as transferências nos dois sentidos até o prazo global de 15 s. |
+| `GpsFragment` e `PositionMapView` | A posição vem de um provedor Android, conforme as permissões e a disponibilidade. O mapa desenha o marcador e carrega os blocos de imagem do OpenStreetMap. |
+| `PhotoFragment` e `PhotoDecoder` | A câmera do sistema recebe uma URI do FileProvider. O álbum privado carrega miniaturas com ajuste de orientação EXIF. |
+| `FlashlightFragment` e `MorseMessage` | O codificador transforma a mensagem em pulsos e pausas. O fragmento controla o flash com `CameraManager` e encerra a transmissão ao sair da tela. |
+| `CalculatorFragment`, `ElectricalFormula` e `ElectricalEstimates` | A interface recebe valores e exibe os resultados. As fórmulas de circuitos, consumo, custo e resistência equivalente são testadas na JVM. |
+
+O microfone e a localização pedem permissão durante o uso das respectivas ferramentas. As fotos permanecem no dispositivo. Os recursos externos usados pelo diagnóstico e pelo mapa são, respectivamente, a Cloudflare e o OpenStreetMap.

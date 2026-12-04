@@ -1,40 +1,48 @@
-# Roteiro de validação
+# Roteiro de testes
 
-## Automação
+Execute os comandos na raiz do projeto, com o SDK e o JDK configurados conforme o [README](../README.md).
+
+## Testes automatizados
+
+**Windows · PowerShell**
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-# Com um único emulador ou dispositivo autorizado:
+adb devices -l
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-Testes JVM verificam ângulos conhecidos, inclinação diagonal, valores inválidos, independência da magnitude, rotação do display e tolerância de nivelamento. Testes instrumentados verificam entrada no nível, recriação da Activity, restauração do zero, retorno ao dashboard, identificação de módulo planejado e persistência da calibração isolada por fonte. Esses testes restauram a calibração do app ao padrão.
+**macOS ou Linux · Terminal**
 
-Relatórios: `app/build/reports/tests/testDebugUnitTest/index.html`, `app/build/reports/lint-results-debug.html` e `app/build/reports/androidTests/connected/debug/index.html`. A suíte utiliza AndroidX Test JUnit 1.3.0 e Espresso 3.7.0; a atualização evita a chamada reflexiva antiga a `InputManager.getInstance` durante a injeção de toques. Referência: [notas do AndroidX Test](https://developer.android.com/jetpack/androidx/releases/test).
+```bash
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+adb devices -l
+./gradlew :app:connectedDebugAndroidTest
+```
 
-## Matriz manual em dispositivo físico
+O primeiro comando roda na máquina de desenvolvimento. Para o último, deixe um emulador aberto ou conecte um celular autorizado. Prefira um dispositivo de teste: a suíte altera e restaura a calibração do app e exercita o flash. O teste dos pulsos Morse pode ser pulado quando o flash está indisponível. Confira a contagem de testes ignorados no relatório.
 
-Registre modelo, versão do Android, fonte mostrada no rodapé, data e resultado. Estes testes não estão automaticamente concluídos por uma compilação ou emulação bem-sucedida.
+| Relatório | Caminho após a execução |
+|---|---|
+| Testes JVM | `app/build/reports/tests/testDebugUnitTest/index.html` |
+| Android Lint | `app/build/reports/lint-results-debug.html` |
+| Testes no dispositivo | `app/build/reports/androidTests/connected/debug/index.html` |
 
-| Cenário | Resultado esperado |
-| --- | --- |
-| Abrir o nível sobre superfície plana | Valores finitos e status estável; bolha próxima ao centro após calibrar |
-| Inclinar um eixo a aproximadamente 30° | Eixo correspondente muda; comparação com referência física |
-| Alterar rapidamente a inclinação | Status pede estabilização e calibração fica indisponível |
-| Calibrar imóvel, afastar e voltar | Zero na referência, valores alterados fora dela |
-| Fechar e reabrir o app | Referência preservada para o mesmo sensor |
-| Restaurar zero | Offsets removidos e indicação de referência padrão |
-| Girar retrato/paisagem | Eixos acompanham a tela; referência persiste |
-| Tela para baixo | Aviso específico, sem status nivelado nem calibração |
-| Borda vertical | Ângulos finitos, sem travamento |
-| Voltar ao dashboard / apertar Home / bloquear tela | Coleta de sensores encerrada; retomada ao voltar ao nível |
-| Sem giroscópio | Gravidade ou acelerômetro permite medir, sem exigir giroscópio |
-| Sem nenhum sensor compatível | Mensagem explícita e calibração desativada |
-| Sensor sem eventos | Tentativa da próxima fonte; ao esgotar, aviso e nenhum valor fictício |
-| Fonte grande / TalkBack / paisagem | Conteúdo alcançável por rolagem; botões e valores identificáveis |
+Os testes JVM cobrem geometria do nível, fórmulas elétricas e codificação Morse. Os testes no dispositivo cobrem navegação e filtros, recriação de telas, calibração persistente, entradas da calculadora, prévia Morse e controle do flash.
 
-Para testar ausência de hardware use um AVD dedicado com acelerômetro/giroscópio desabilitados; desligar apenas um pode manter fontes virtuais disponíveis. Para verificar consumo, observe a seção do app em `adb shell dumpsys sensorservice` enquanto abre e sai do instrumento. O aparelho deve ficar parado para aferições; aceleração linear e vibração afetam especialmente o fallback por acelerômetro.
+## Demonstração das oito ferramentas
 
-## Critério do próximo marco
+Registre a data, o modelo, a versão do Android e o resultado observado. Ao testar no emulador, identifique os dados simulados. A tabela descreve resultados esperados para orientar a execução.
 
-Antes de adicionar a bússola, validar este roteiro em pelo menos um celular físico e registrar divergências de estabilidade/sinal/calibração. Nenhum resultado de emulador atesta precisão física.
+| Ferramenta | Procedimento | Resultado esperado |
+|---|---|---|
+| Nível | Deite o celular com a tela para cima, aguarde estabilizar e calibre. Depois apoie cada borda longa e uma curta sobre a mesma superfície horizontal. | A bolha usa o zero calibrado. O modo de borda identifica **BORDA LONGA** ou **BORDA CURTA** e indica aproximadamente 0° na horizontal. |
+| Bússola | Com a tela para cima, gire o aparelho longe de metais e ímãs. | O rumo em graus e a direção cardinal acompanham o giro. Para avaliar o desvio, compare com uma bússola física. |
+| Ruído | Autorize o microfone. Compare silêncio e fala mantendo o aparelho no mesmo lugar. | A leitura em dBFS sobe com a fala. A escala é relativa ao limite digital do microfone. |
+| Redes | Em uma rede ativa, toque em **Medir conexão**. Repita e cancele durante a medição. | Primeiro aparecem latência e jitter quando há amostras suficientes. Depois os medidores de download e upload variam em Mbps. O teste tem limite global de 15 s. Após o cancelamento, é possível iniciar outro. |
+| GPS | Em local aberto, conceda localização precisa e solicite a posição. Teste também com a permissão negada. | Com posição disponível, aparecem coordenadas, fonte, precisão e marcador no mapa. Com a permissão negada, a tela apresenta a opção de autorizar. |
+| Fotografias | Capture uma foto, volte ao app, abra os registros e toque na miniatura. | O álbum mostra a miniatura com data e permite abrir a foto ampliada. |
+| Lanterna | Digite **SOS**, confira a prévia e transmita. Repita e interrompa pelo botão ou saindo da tela. | A prévia mostra `... --- ...`. O flash emite três pulsos curtos, três longos e três curtos. A interrupção encerra os pulsos. |
+| Calculadora | Em **Consumo**, informe 1.500 W, 0,5 hora/dia, 30 dias e R$ 0,80/kWh. Em **Resistores**, use 150 Ω e 300 Ω. | O consumo é 22,5 kWh e o custo é R$ 18,00. A resistência equivalente é 450 Ω em série e 100 Ω em paralelo. |
+
+Para investigar o nível em um AVD, use **Extended controls → Virtual sensors → Device Pose**. Confira também a restauração do zero, a troca entre retrato e paisagem e a retomada após bloquear a tela. Para a checagem de acessibilidade, percorra o catálogo e os controles com TalkBack e fonte ampliada. Compare as verificações executadas com o [registro de validação](VALIDATION.md).
